@@ -1,0 +1,643 @@
+<body>
+    <a href="body.html" class="back-btn">⬅️ Orqaga</a>
+    <!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mobil Ilovalar Kursi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0f;
+      --card-bg: #13131a;
+      --accent: #00d4ff;
+      --accent2: #7b61ff;
+      --right-bg: #dff4ff;
+      --right-mid: #b8e8ff;
+      --text-dark: #1a2a3a;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Nunito', sans-serif;
+      overflow: hidden;
+    }
+
+    .layout {
+      display: flex;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    /* ── LEFT PANEL ─────────────────────────────── */
+    .left {
+      width: 45%;
+      background: var(--black);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      overflow: hidden;
+      padding: 40px 32px;
+    }
+
+    /* decorative blobs */
+    .left::before {
+      content: '';
+      position: absolute;
+      width: 340px; height: 340px;
+      background: radial-gradient(circle, rgba(0,212,255,0.15) 0%, transparent 70%);
+      top: -60px; left: -80px;
+      border-radius: 50%;
+    }
+    .left::after {
+      content: '';
+      position: absolute;
+      width: 280px; height: 280px;
+      background: radial-gradient(circle, rgba(123,97,255,0.18) 0%, transparent 70%);
+      bottom: -50px; right: -60px;
+      border-radius: 50%;
+    }
+
+    .left-logo {
+      position: absolute;
+      top: 28px; left: 32px;
+      font-family: 'Playfair Display', serif;
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+    }
+
+    .left-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 900;
+      color: #fff;
+      text-align: center;
+      line-height: 1.25;
+      position: relative;
+      z-index: 1;
+    }
+
+    .left-title span {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .left-divider {
+      width: 60px; height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 10px;
+      position: relative; z-index: 1;
+    }
+
+    /* NAV BUTTONS */
+    .nav-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      width: 100%;
+      max-width: 320px;
+      position: relative; z-index: 1;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 28px;
+      border: none;
+      border-radius: 18px;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #fff;
+      background: var(--card-bg);
+      border: 1.5px solid rgba(255,255,255,0.07);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.22s cubic-bezier(.34,1.56,.64,1),
+                  box-shadow 0.22s ease,
+                  border-color 0.22s ease;
+    }
+
+    .nav-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+      border-radius: 18px;
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-4px) scale(1.03);
+      border-color: rgba(255,255,255,0.2);
+    }
+
+    .nav-btn:hover::before { opacity: 1; }
+
+    .nav-btn.active {
+      transform: translateY(-4px) scale(1.03);
+      border-color: transparent;
+    }
+    /* individual colors */
+    .btn-maruza::before { background: linear-gradient(135deg, rgba(0,212,255,0.18), rgba(0,212,255,0.05)); }
+    .btn-maruza .btn-icon { background: linear-gradient(135deg, #00d4ff, #0099cc); }
+    .btn-maruza:hover { box-shadow: 0 10px 40px rgba(0,212,255,0.25); }
+    .btn-maruza.active { background: linear-gradient(135deg, rgba(0,212,255,0.2), rgba(0,212,255,0.08)); box-shadow: 0 10px 40px rgba(0,212,255,0.3); }
+
+    .btn-amaliyot::before { background: linear-gradient(135deg, rgba(123,97,255,0.18), rgba(123,97,255,0.05)); }
+    .btn-amaliyot .btn-icon { background: linear-gradient(135deg, #7b61ff, #4a3acc); }
+    .btn-amaliyot:hover { box-shadow: 0 10px 40px rgba(123,97,255,0.25); }
+    .btn-amaliyot.active { background: linear-gradient(135deg, rgba(123,97,255,0.2), rgba(123,97,255,0.08)); box-shadow: 0 10px 40px rgba(123,97,255,0.3); }
+
+    .btn-test::before { background: linear-gradient(135deg, rgba(255,100,150,0.18), rgba(255,100,150,0.05)); }
+    .btn-test .btn-icon { background: linear-gradient(135deg, #ff6496, #cc3366); }
+    .btn-test:hover { box-shadow: 0 10px 40px rgba(255,100,150,0.25); }
+    .btn-test.active { background: linear-gradient(135deg, rgba(255,100,150,0.2), rgba(255,100,150,0.08)); box-shadow: 0 10px 40px rgba(255,100,150,0.3); }
+
+    .btn-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .btn-label { flex: 1; text-align: left; }
+
+    .btn-arrow {
+      font-size: 18px;
+      opacity: 0.4;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .nav-btn:hover .btn-arrow, .nav-btn.active .btn-arrow {
+      opacity: 1;
+      transform: translateX(4px);
+    }
+
+    /* ── RIGHT PANEL ────────────────────────────── */
+    .right {
+      width: 55%;
+      background: linear-gradient(145deg, #e8f7ff 0%, #d0eeff 40%, #c5e8ff 100%);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 40px 44px;
+      overflow: hidden;
+    }
+
+    /* decorative circles */
+    .right::before {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(0,160,220,0.12) 0%, transparent 70%);
+      top: -100px; right: -80px;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .right::after {
+      content: '';
+      position: absolute;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(100,180,255,0.15) 0%, transparent 70%);
+      bottom: -60px; left: -40px;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .right-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 32px;
+      position: relative; z-index: 1;
+    }
+
+    .right-header-icon {
+      width: 52px; height: 52px;
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+      transition: background 0.4s ease;
+    }
+
+    .right-header-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--text-dark);
+      transition: color 0.3s;
+    }
+
+    .right-header-text p {
+      font-size: 13px;
+      color: #5a7a9a;
+      margin-top: 2px;
+    }
+
+    /* CONTENT AREA */
+    .content-area {
+      flex: 1;
+      position: relative; z-index: 1;
+      overflow-y: auto;
+    }
+
+    .content-card {
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 28px 32px;
+      border: 1px solid rgba(255,255,255,0.9);
+      box-shadow: 0 8px 32px rgba(0,100,180,0.1);
+      margin-bottom: 16px;
+      animation: fadeUp 0.4s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .content-card h3 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    .content-card p, .content-card li {
+      font-size: 14.5px;
+      color: #3a5a7a;
+      line-height: 1.65;
+    }
+
+    .content-card ul { padding-left: 18px; }
+    .content-card ul li { margin-bottom: 6px; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    /* topic badge colors */
+    .badge-blue  { background: rgba(0,180,255,0.15); color: #006699; }
+    .badge-purple{ background: rgba(123,97,255,0.15); color: #5533cc; }
+    .badge-pink  { background: rgba(255,80,130,0.15); color: #cc2255; }
+
+    /* test specific */
+    .test-option {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.6);
+      border: 1.5px solid rgba(200,230,255,0.8);
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-size: 14px; color: #2a4a6a; font-weight: 600;
+    }
+    .test-option:hover { background: rgba(0,180,255,0.1); border-color: rgba(0,180,255,0.4); }
+    .test-option.correct { background: rgba(0,200,120,0.15); border-color: rgba(0,200,120,0.5); color: #006633; }
+    .test-option.wrong   { background: rgba(255,80,80,0.12); border-color: rgba(255,80,80,0.4);  color: #993322; }
+
+    .option-circle {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: rgba(0,140,200,0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 800; color: #0077aa;
+      flex-shrink: 0;
+    }
+
+    .score-bar-wrap { margin-top: 14px; }
+    .score-label { font-size: 13px; color: #5a7a9a; margin-bottom: 6px; display: flex; justify-content: space-between; }
+    .score-bar { height: 8px; background: rgba(0,0,0,0.08); border-radius: 10px; overflow: hidden; }
+    .score-fill { height: 100%; border-radius: 10px; background: linear-gradient(90deg,#00d4ff,#7b61ff); transition: width 0.8s cubic-bezier(.4,0,.2,1); }
+
+    .hidden { display: none; }
+
+    /* scrollbar */
+    .content-area::-webkit-scrollbar { width: 5px; }
+    .content-area::-webkit-scrollbar-track { background: transparent; }
+    .content-area::-webkit-scrollbar-thumb { background: rgba(0,140,200,0.25); border-radius: 10px; }
+
+    /* welcome state */
+    .welcome {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      height: 100%; gap: 16px; text-align: center;
+    }
+    .welcome-icon { font-size: 64px; line-height: 1; }
+    .welcome h3 { font-family:'Playfair Display',serif; font-size:22px; font-weight:900; color: var(--text-dark); }
+    .welcome p  { font-size:14px; color:#5a7a9a; max-width:280px; line-height:1.6; }
+  </style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- ═══ LEFT PANEL ═══ -->
+  <div class="left">
+    <div class="left-logo">Mobil Ilovalar</div>
+
+    <div class="left-title">
+      Mavzu<br/><span>Faollik va intent(niyyat)lar</span>
+    </div>
+
+    <div class="left-divider"></div>
+
+    <div class="nav-buttons">
+      <button class="nav-btn btn-maruza" onclick="showSection('maruza', this)">
+        <div class="btn-icon">📖</div>
+        <span class="btn-label">Maruza</span>
+        <span class="btn-arrow">→</span>
+      </button>
+
+      <button class="nav-btn btn-amaliyot" onclick="showSection('amaliyot', this)">
+        <div class="btn-icon">💻</div>
+        <span class="btn-label">Amaliyot mashqlar</span>
+        <span class="btn-arrow">→</span>
+      </button>
+
+      <button class="nav-btn btn-test" onclick="showSection('test', this)">
+        <div class="btn-icon">✅</div>
+        <span class="btn-label">Test</span>
+        <span class="btn-arrow">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══ RIGHT PANEL ═══ -->
+  <div class="right">
+    <!-- Header -->
+    <div class="right-header">
+      <div class="right-header-icon" id="headerIcon" style="background:linear-gradient(135deg,#b8e0ff,#80c8f8)">🎓</div>
+      <div class="right-header-text">
+        <h2 id="headerTitle">Kursga Xush Kelibsiz</h2>
+        <p id="headerSub">Chap paneldan bo'lim tanlang</p>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="content-area">
+
+      <!-- WELCOME -->
+      <div id="section-welcome">
+        <div class="welcome">
+          <div class="welcome-icon">📱</div>
+          <h3>Mobil Ilovalar Kursi</h3>
+          <p>Maruza, amaliyot yoki test bo'limlaridan birini tanlang va o'rganishni boshlang!</p>
+        </div>
+      </div>
+
+      <!-- MARUZA -->
+      <div id="section-maruza" class="hidden">
+        <div class="content-card">
+          <h3>📖 1-Mavzu:Faollik va intent(niyyat)lar <span class="badge badge-blue">kirish</span></h3>
+          <p> Faollikning hayot sikli va imkoniyatlarini koʻrib chiqishdan oldin, Android ilovalarining tuzilishi haqida bir necha soʻz aytish kerak, chunki u statsionar kompyuterlarlar va boshqa mobil platformalar uchun yaratilgan ilovalar tuzilishidan sezilarli darajada farq qiladi.
+Oddiy Android ilovasi quyidagi turlarga tegishli boʻlishi mumkin boʻlgan komponentlardan iborat boʻladi:
+• faollik (activity) - foydalanuvchi bilan oʻzaro aloqa boʻlovchi komponent;
+• xizmat (service) - fon jarayoni;
+• kontent provayderi (content provider) - baʼzi xotirada saqlangan maʼlumotlarga kirishni taʼminlovchi komponent;
+• efir xabarlari uchun tinglovchi (broadcast receiver) - operatsion tizimdagi baʼzi global hodisalar uchun ishlov beruvchi (masalan, ekranni oʻchirish, batareya quvvati kamligi va h.k.).
+Ushbu komponentlar bir-biridan mutlaqo mustaqil va boshqa komponentlar bilan oʻzaro aloqa qilish uchun aniq belgilangan interfeyslarga ega. Android ilovalarining qiziqarli xususiyati shundaki, turli ilovalarning komponentlari bir-biri bilan oʻzaro ta’sir qilishi mumkin. Misol uchun, agar ilova elektron pochta orqali xabar yuborishi kerak boʻlsa, u elektron pochta mijozining funksionalligi bilan standart faollikni chaqirishi mumkin va bu faollik tugagandan soʻng, foydalanuvchi asl ilova bilan ishlashga qaytadi. Va aksincha: dasturchi oʻzining pochta mijozini ishlab chiqishi va dasturni oʻrnatishda uni tizimda roʻyxatdan oʻtkazishi va shu bilan boshqa ilovalar undan foydalanishiga imkon berishi mumkin.
+Bu xususiyat dastur tushunchasini biroz xiralashtiradi va butun platformani ochiq tizim sifatida koʻrib chiqishga majbur qiladi, uning komponentlari hamkorlikda harakat qilishga olib keladi.
+Komponentlar asinxron xabarlarni yuborish orqali oʻzaro ta’sir qiladi. Ilovada ushbu xabarlarning har biri “intent” (niyyat) deb ataladigan ob’yekt bilan bogʻlangan.</p>
+        </div>
+        <div class="content-card" style="animation-delay:.08s">
+          <h3>2. Intent. </h3>
+          <p>Android ilovalarida intent ba’zi amallarni bajarish uchun soʻrovni inkasulyatsiya qiliuvchi (qamrab oluvchi) ob’yektdir. Intent quyidagi tarkibiy qismlarni oʻz ichiga olishi mumkin:
+<p>• bajarilishi zarur boʻlgan harakat (majburiy komponent);
+<p>• harakatlarni guruhlash imkonini beruvchi toifalar toʻplami;
+<p>• harakat qilinadigan ma’lumotlarni aniqlaydigan URI;
+<p>Shuni ta’kidlash kerakki, intent, qoida tariqasida, yuborilayotgan xabarning manzilini aniq koʻrsatmaydi. Buning oʻrniga, bajarilishi kerak boʻlgan harakatni koʻrsatadi. Oʻrnatish vaqtida tizimning har bir komponenti oʻzi bajarishga qodir boʻlgan ma’lum intentlar toʻplamini qayd etadi. Tegishli intent faollashtirilganda, tizim ushbu harakatni bajarishga qodir komponentni topadi va unga boshqaruvni oʻtkazadi. Agar bir nechta mos komponentlar mavjud boʻlsa, tanlov foydalanuvchiga qoldiriladi.
+        </div>
+        <div class="content-card" style="animation-delay:.16s">
+          <h3>3. Manifest faylida faollikni e’lon qilish.</h3>
+          <p> Har bir faollik manifest faylida e’lon qilinadi. Bunday ta’rifni oʻz ichiga olgan AndroidManifest.xml faylining fragmenti quyida koʻrsatilgan.
+          <p> manifest xmlns:android="http://schemas.android.com/apk/res/android"
+          <p> package="ru.ac.uniyar.helloworld"
+          <p> android:versionCode="1" android:versionName="1.0">
+…
+     <p>   <activity android:name="MainActivity"
+                android:label="@string/app_name">
+   <p>   <intent filter>
+<p> <action android:name="android.intent.action.MAIN" />
+<p> <category android:name="android.intent.category.LAUNCHER" />
+ <p>    </intent filter>
+   <p>        <intent filter>
+<p> <action android:name="android.intent.action.VIEW"></action>
+<p> <data android:scheme="http"></data>
+<p> <category android:name="android.intent.category.DEFAULT" />
+  <p>   </intent filter>
+<p> </activity>
+…
+<p> </manifest>
+<p> E’lonning asosiy elementi <activity> deb ataladi. Ushbu elementning android:name parametri faollik nomini oʻz ichiga oladi va (ilovaning ildiz paketi nomi bilan birga) faollik kodini oʻz ichiga olgan sinfni aniqlash uchun ishlatiladi.
+Masalan, yuqoridagi misolda bunday sinf ru.ac.uniyar.helloworld.MainActivity deb ataladi va faollik boshlanganda aynan shu sinf yuklanadi. Android:label parametri faol ekranda koʻrsatilganda foydalanuvchiga koʻrsatiladigan sarlavhani oʻz ichiga oladi.
+
+          <ul>
+            <li>intent-filter> elementlari ushbu faollik bajara oladigan intentlarni belgilaydi. Yuqoridagi misolda ikkita shunday intent aniqlangan. Ulardan birinchisi ilovani barcha Android ilovalari roʻyxatida koʻrsatish va ushbu roʻyxatdagi faollikni mustaqil ravishda ishga tushirish imkoniyatini beradi. Buning uchun android.intent.action.MAIN harakat turi va android.intent.category.LAUNCHER toifasi koʻrsatiladi. Ikkinchi element<intent-filter>, http ma’lumotlar turi uchun android.intent.action.VIEW amalini bajarish orqali faollik standart veb-brauzer kabi ishlashi mumkinligini bildiradi.
+Yuqoridagi misoldan, har qanday intent komponentlari faollik bajaradigan amallarni aniqlash uchun ishlatilishi mumkinligini koʻrish mumkin. </li>
+          </ul>
+        </div>
+        <div class="content-card" style="animation-delay:.24s">
+          <h3>4. Faollikning hayot sikli.</h3>
+        <p>  Android ilovasi arxitekturasida faolliklar qisqa muddat yashovchi komponentlardir. Ular turli vaziyatlarda, masalan, ekran koʻrinishi oʻzgarganda yoki boshqa ilovalar uchun xotira yetarli boʻlmaganda avtomatik ravishda yaratilishi va yoʻq qilinishi mumkin. Bundan tashqari, faollik fonga yoki oldingi planga oʻtishi, diqqatni jalb qilishi(fokus) va yoʻqotishi mumkin. Ushbu vaziyatlarning barchasini toʻgʻri hal qilish uchun faollikning hayot sikli tushunchasi kiritiladi va ushbu hayot siklining turli bosqichlari oʻrtasida oʻtish paytida muayyan harakatlarni amalga oshirishga imkon beradigan vositalar taqdim etiladi.
+<p>Faollikning hayot sikli quyidagi asosiy holatlarni oʻz ichiga oladi:
+          <ul>
+            <li>running/resumed - faollik oldingi planda va fokusda boʻladi; bu holatda foydalanuvchi grafik interfeys orqali ilova bilan bevosita muloqot qilishi mumkin; </li>
+            <li>paused - faollik oldingi planda, lekin fokusda emas, ya’ni qalqib chiquvchi oyna yoki dialog oynasi bilan toʻsib qoʻyiladi; foydalanuvchi bunday faollik bilan bevosita muloqot qila olmaydi;</li>
+            <li>stopped — faollik fonda boʻladi, lekin ekranda koʻrsatilmaydi; foydalanuvchi bunday faollik bilan aloqa qila olmaydi. Roʻyxatdagi holatlar oʻrtasidagi oʻtishlar foydalanuvchi tomonidan kiritilangan hodisalar (masalan, boshqa faollikga oʻtish) yoki tizim hodisalari </li>
+            <li>OnCreate() usuli faollik yaratilgandan soʻng darhol chaqiriladi. Bu yerda foydalanuvchi interfeysi ishga tushiriladi, maʼlumotlar interfeys elementlariga bogʻlanadi, potoklar yaratiladi va hokazo. onDestroy() usuli, yuqoridagi usul bilan birlashtirilgan boʻlib, unda onCreate() ni chaqirish orqali olingan resurslardan tozalanadi.</li>
+            <li>OnPause() usuli ekran qalqib chiquvchi oyna, dialog yoki boshqa faollik bilan qoplanganligi sababli faollik fokusni yoʻqotganda chaqiriladi. Ushbu usuldan qaytgandan soʻng, faollik paused holatga oʻtadi. E’tibor bering, ushbu xolatdagi faollik, boshqa, ustuvorroq boʻlgan ilovalar uchun operativ xotira yetarli boʻlmasa, operatsion tizim tomonidan istalgan vaqtda yoʻq qilinishi mumkin. Shu munosabat bilan, onPause() usulida, dastur qayta ishga tushirilganda uni qayta tiklash imkoniyatiga ega boʻlish uchun faollik holatini saqlashni ta’minlash kerak. Holatni tiklash onResume() callback-usulida amalga oshiriladi.</li>
+            <li>Faollikning hayot siklini muhokama qilish yakunida Android platformasining yana bir xususiyatiga e’tibor qaratamiz. Ilovaning tizim konfiguratsiyasini oʻzgartirish, shu jumladan, masalan, ekranni aylantirish yoki lokalizatsiyani oʻzgartirish, faollikni tugatishga va keyinchalik uni qayta yaratishga olib keladi. Shu bilan birga, barcha callback-usullari, jumladan, tugatilayotgan faollik uchun onDestroy() va yangi yaratilgan faollik uchun onStart() bajariladi. Ushbu holatni dastur foydalanuvchi tomonidan yopilgan va keyin qayta ochilgan holatdan farqlash uchun onSaveInstanceState() va onRestoreInstanceState() kabi usullar taqdim etiladi. Activity sinfida ushbu usullarni qoʻllash foydalanuvchi interfeysidagi barcha elementlarining holatini avtomatik ravishda saqlaydi va tiklaydi. Biroq, ba’zi murakkab holatlarda, konfiguratsiya oʻzgarganda dasturning toʻgʻri ishlashini ta’minlash uchun ushbu usullarni qayta aniqlash kerak boʻlishi mumkin.
+Ilova holatini toʻgʻri saqlash haqida batafsil ma’lumot 3.11-boʻlimida va 6-bobda koʻrib chiqiladi.</li>
+          </ul>
+        </div>
+      </div>
+ <h3>5. Faollikni intent orqali chaqirish. </h3>
+        <p>   Yuqorida aytib oʻtilganidek, faollikni chaqirish intent orqali amalga oshiriladi. Buning uchun dastur kodida Intent sinfining ekzemplyarini yaratish va keyin bu ekzemplyarni Activity supersinfida aniqlangan Context sinfidagi startActivity() metodiga oʻtkazishni talab qiladi.
+        v Masalan:
+<p>  Intent intent = new Intent(Intent.ACTION VIEW,
+<p>  Uri.parse("http://developer.android.com"));
+<p>  startActivity(intent);
+<p>  Bu yerda ACTION_VIEW standart harakatli intent yaratiladi (bu harakat platformaning Internet-brauzerini ochish bilan bogʻliq), harakatni amalga oshiriladigan ma’lumotlar sifatida http://developer.android.com veb-sahifasining URI-dan foydalaniladi. Shundan soʻng, platforma ACTION_VIEW harakatini boshqarishga qodir faollikni topadi va belgilangan ma’lumotlarni uzatib, uni ishga tushiradi.
+Odatda, standart platforma komponentlari bilan oʻzaro ta’sir yuqorida tavsiflangan tarzda amalga oshiriladi. Xuddi shu dasturning qismlariga murojaat qilish kerak boʻlganda, koʻproq soddalashtirilgan yondashuv  qoʻllaniladi. Uning gʻoyasi shundan iboratki, talab qilinadigan faollikni aniqlash uchun ushbu faollik sinfining toʻliq nomi ishlatiladi, masalan: 
+Intent intent = new Intent(this, OtherActivity.class);
+intent.setData("http://www.uniyar.ac.ru");
+startActivity(intent);
+Ikkinchi holda, manifest faylida faollikni e’lon qilishda <intent-filter> elementi koʻrsatilmaydi:
+<activity android:name="OtherActivity"
+android:label="@string/other activity name" />
+<h3>6. Vazifalar va faolliklar toʻplami(stek). </h3>
+Android-da vazifa(task) - bu birining ichidan boshqasini chaqiriladigan va foydalanuvchining bitta ehtiyojini qondirishga qaratilgan harakatlar toʻplamini bildiradi. Qurilmada ishlayotgan barcha vazifalar roʻyxati foydalanuvchi "Home" tugmasini bosilgan xolda ushlab turganida koʻrsatiladi.
+Foydalanuvchi ilovani ishga tushirganda, yangi vazifa yaratiladi va ishlayotgan ilovaning birinchi ochilgan faollik vazifaning faolliklar toʻplamiga joylashtiriladi. Vazifaga nisbatan bu faollik ildiz faolligi deb ataladi. Vazifa ildiz faolligi tugamaguncha ishlaydi.
+Ildiz faolligi ikkinchi faollikni xam chaqirishi mumkin, u joriy vazifa stekiga ildiz faolligi ustiga joylashadi. Oʻz navbatida, ikkinchi faollik uchinchisini chaqirishi mumkin va hokazo. Bu faolliklarning barchasi stekga joylashtiriladi. Stekning yuqori qismidagi faollik yopilganda (Android qurilmasidagi “Back” tugmasini bosish yoki tegishli usulni dastur yoʻli bilan chaqirish orqali) u stekdan olib tashlanadi va boshqaruv stekda turgan navbatdagi faollikga oʻtkaziladi. 
+"Home" tugmachasini bosilganda, joriy faollik fonga oʻtadi, ammo tegishli vazifaning barcha faolliklar toʻplami saqlanib qoladi. Agar endi "Home" tugmasini bosib ushlab turilsa, foydalanuvchi faol vazifalar roʻyxatini koʻradi. Ulardan bittasi tanlansa, stekning yuqori qismidagi faollik fokusda boʻladi va qolgan barcha faolliklar ularning ustidagi faolliklar yopilmaguncha stekda qoladi.
+Shuni ta’kidlash kerakki, ma’lum bir vazifa stekiga kiritilgan faolliklar turli xil ilovalarning tarkibida boʻlishi xam mumkin. Bu Android-ning muhim tushunchalaridan birini ifodalaydi, foydalanuvchi ehtiyojlarini qondirish uchun bir nechta turli ilovalarning hamkorligini e’lon qiladi va ushbu hamkorlikni amalga oshirish uchun intent mexanizmini ta’minlaydi.
+<h3>7. Intentdan ma’lumotlarni olish.</h3>
+ Faollikni ishga tushirish intenti, ishga tushiradigan va ishga tushadigan faolliklar oʻrtasida vositachixamdir. Uni meros(docherniy) faolligi sinfida getIntent() usulini chaqirish orqali olish mumkin. Olinadigan Intent sinfi ob’yektidan chaqiriladigan faollik tomonidan kiritilgan harakatlar, toifalar, URI va qoʻshimcha parametrlarni ajratib olish mumkin. Buning uchun quyidagi usullar qoʻllaniladi:
+public String getAction();
+public Set<String> getCategories();
+public Uri getData();
+public Bundle getExtras();
+Ta’riflangan xususiyatdan ushbu faollik tomonidan qayta ishlashni talab qiladigan ma’lumotlarni olish uchun ham, bitta faollik bir nechta turli xil harakatlarni bajarishga qodir boʻlgan hollarda harakatlarni yuborish uchun ham foydalanish mumkin.
+<h3>8. Faollik natijasini qaytarish</h3>
+Koʻpincha ma’lumotni nafaqat ishga tushirish faolligidan ishga tushadiganiga, balki teskari yoʻnalishda ham oʻtkazish zarurati tugʻiladi. Odatiy misol, asosiy faollik uchun zarur boʻlgan ma’lumotlarni kiritish uchun meros faolligidan foydalanilganda. Bunday holda, meros faolligini boshlash uchun startActivity() usulidan koʻra startActivityForResult() usulidan foydalanish kerak:
+Intent intent = new Intent(this, EnterAddressActivity.class);
+startActivityForResult(intent, 1);
+Bu yerda EnterAddressActivity deb nomlangan faraziy faollikni ishga tushirishga misol keltirilgan. Aytaylik, bu faollik foydalanuvchidan manzilni soʻraydi va biror tugma bosilganda, ishini tugatadi va kiritilgan qiymatni asosiy faollikga qaytaradi. Bunday qiymatini qaytarishni amalga oshirish uchun, EnterAddressActivity sinfidagi tugmani qayta ishlovchisida quyidagi koʻrinishdagi kod talab qilinadi:
+String address = …; // retrieve address from the text field
+Intent intent = new Intent();
+intent.putExtra("address", address);
+setResult(RESULT_OK, intent);
+finish();
+Shunday qilib, foydalanuvchidan olingan manzilni harakat va sinfni koʻrsatmasdan “address” kaliti bilan qoʻshimcha parametrda (extra) oʻz ichiga olgan maxsus intent yaratiladi. Keyinchalik, setResult() chaqiruvidan foydalanib, bu faollik chaqiruvi muvaffaqiyatli yakunlanganligini koʻrsatiladi, shundan soʻng finish() usulini chaqirish orqali meros faolligi yopiladi.
+Natijani qaytarishni qayta ishlash bosh faollikni qayta aniqlangan usulida 
+protected void onActivityResult(int requestCode, int resultCode, Intent data);
+amalga oshiriladi. Ushbu usulga meros faolligi tomonidan oʻrnatilgan qiymatlar resultCode va data parametrlari sifatida uzatiladi, requestCode sifatida esa  startActivityForResult() usuliga chaqiruvdan identifikatsiya parametri (yuqoridagi misolda, 1), turli meroslar faolligiga qaytishlar va chaqiruvlar oʻrtasida farqlash uchun ishlatiladi.
+
+
+      <!-- AMALIYOT -->
+      <div id="section-amaliyot" class="hidden">
+        <div class="content-card">
+          <h3>💻 1-Topshiriq:  <span class="badge badge-purple">Oson</span></h3>
+          <ul>
+            <li></li>
+            <li></li>
+            <li> </li>
+            <li></li>
+          </ul>
+        </div>
+        <div class="content-card" style="animation-delay:.08s">
+          <h3>🔢 2-Topshiriq:<span class="badge badge-blue">O'rta</span></h3>
+          <ul>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+          </ul>
+        </div>
+        <div class="content-card" style="animation-delay:.16s">
+          <h3>📋 3-Topshiriq:  <span class="badge badge-pink">Murakkab</span></h3>
+          <ul>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- TEST -->
+      <div id="section-test" class="hidden">
+        <div class="content-card">
+          TESTKODI
+        </div>
+        <div class="content-card" style="animation-delay:.24s">
+          <h3>📊 Natija</h3>
+          <div class="score-bar-wrap">
+            <div class="score-label">
+              <span>To'g'ri javoblar</span>
+              <span id="scoreText">0 / 3</span>
+            </div>
+            <div class="score-bar"><div class="score-fill" id="scoreFill" style="width:0%"></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+  let correct = 0, answered = 0;
+
+  const configs = {
+    maruza: {
+      icon: '📖',
+      iconBg: 'linear-gradient(135deg,#00d4ff,#0099cc)',
+      title: 'Maruza',
+      sub: 'Nazariy bilimlar va tushunchalar'
+    },
+    amaliyot: {
+      icon: '💻',
+      iconBg: 'linear-gradient(135deg,#7b61ff,#4a3acc)',
+      title: 'Amaliyot',
+      sub: 'Amaliy topshiriqlar va loyihalar'
+    },
+    test: {
+      icon: '✅',
+      iconBg: 'linear-gradient(135deg,#ff6496,#cc3366)',
+      title: 'Test',
+      sub: 'Bilimlaringizni sinab ko\'ring'
+    }
+  };
+
+  function showSection(name, btn) {
+    // hide all
+    document.querySelectorAll('[id^="section-"]').forEach(s => s.classList.add('hidden'));
+    document.getElementById('section-' + name).classList.remove('hidden');
+
+    // active button
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    // update header
+    const c = configs[name];
+    document.getElementById('headerIcon').textContent = c.icon;
+    document.getElementById('headerIcon').style.background = c.iconBg;
+    document.getElementById('headerTitle').textContent = c.title;
+    document.getElementById('headerSub').textContent = c.sub;
+
+    // reset test
+    if (name === 'test') { correct = 0; answered = 0; updateScore(); }
+  }
+
+  function checkAnswer(el, isCorrect) {
+    // already answered this group?
+    const card = el.closest('.content-card');
+    if (card.dataset.done) return;
+    card.dataset.done = '1';
+    answered++;
+   el.classList.add(isCorrect ? 'correct' : 'wrong');
+    if (isCorrect) {
+      correct++;
+    } else {
+      // show correct
+      card.querySelectorAll('.test-option').forEach(opt => {
+        if (opt !== el) opt.style.opacity = '0.5';
+      });
+    }
+    updateScore();
+  }
+
+  function updateScore() {
+    const pct = answered ? Math.round((correct / 3) * 100) : 0;
+    document.getElementById('scoreText').textContent = correct + ' / 3';
+    document.getElementById('scoreFill').style.width = pct + '%';
+  }
+</script>
+</body>
+</html> 

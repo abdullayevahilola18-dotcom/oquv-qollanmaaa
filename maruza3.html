@@ -1,0 +1,784 @@
+<body>
+    <a href="body.html" class="back-btn">⬅️ Orqaga</a>
+    <!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mobil Ilovalar Kursi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0f;
+      --card-bg: #13131a;
+      --accent: #00d4ff;
+      --accent2: #7b61ff;
+      --right-bg: #dff4ff;
+      --right-mid: #b8e8ff;
+      --text-dark: #1a2a3a;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Nunito', sans-serif;
+      overflow: hidden;
+    }
+
+    .layout {
+      display: flex;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    /* ── LEFT PANEL ─────────────────────────────── */
+    .left {
+      width: 45%;
+      background: var(--black);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      overflow: hidden;
+      padding: 40px 32px;
+    }
+
+    /* decorative blobs */
+    .left::before {
+      content: '';
+      position: absolute;
+      width: 340px; height: 340px;
+      background: radial-gradient(circle, rgba(0,212,255,0.15) 0%, transparent 70%);
+      top: -60px; left: -80px;
+      border-radius: 50%;
+    }
+    .left::after {
+      content: '';
+      position: absolute;
+      width: 280px; height: 280px;
+      background: radial-gradient(circle, rgba(123,97,255,0.18) 0%, transparent 70%);
+      bottom: -50px; right: -60px;
+      border-radius: 50%;
+    }
+
+    .left-logo {
+      position: absolute;
+      top: 28px; left: 32px;
+      font-family: 'Playfair Display', serif;
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+    }
+
+    .left-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 900;
+      color: #fff;
+      text-align: center;
+      line-height: 1.25;
+      position: relative;
+      z-index: 1;
+    }
+
+    .left-title span {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .left-divider {
+      width: 60px; height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 10px;
+      position: relative; z-index: 1;
+    }
+
+    /* NAV BUTTONS */
+    .nav-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      width: 100%;
+      max-width: 320px;
+      position: relative; z-index: 1;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 28px;
+      border: none;
+      border-radius: 18px;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #fff;
+      background: var(--card-bg);
+      border: 1.5px solid rgba(255,255,255,0.07);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.22s cubic-bezier(.34,1.56,.64,1),
+                  box-shadow 0.22s ease,
+                  border-color 0.22s ease;
+    }
+
+    .nav-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+      border-radius: 18px;
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-4px) scale(1.03);
+      border-color: rgba(255,255,255,0.2);
+    }
+
+    .nav-btn:hover::before { opacity: 1; }
+
+    .nav-btn.active {
+      transform: translateY(-4px) scale(1.03);
+      border-color: transparent;
+    }
+    /* individual colors */
+    .btn-maruza::before { background: linear-gradient(135deg, rgba(0,212,255,0.18), rgba(0,212,255,0.05)); }
+    .btn-maruza .btn-icon { background: linear-gradient(135deg, #00d4ff, #0099cc); }
+    .btn-maruza:hover { box-shadow: 0 10px 40px rgba(0,212,255,0.25); }
+    .btn-maruza.active { background: linear-gradient(135deg, rgba(0,212,255,0.2), rgba(0,212,255,0.08)); box-shadow: 0 10px 40px rgba(0,212,255,0.3); }
+
+    .btn-amaliyot::before { background: linear-gradient(135deg, rgba(123,97,255,0.18), rgba(123,97,255,0.05)); }
+    .btn-amaliyot .btn-icon { background: linear-gradient(135deg, #7b61ff, #4a3acc); }
+    .btn-amaliyot:hover { box-shadow: 0 10px 40px rgba(123,97,255,0.25); }
+    .btn-amaliyot.active { background: linear-gradient(135deg, rgba(123,97,255,0.2), rgba(123,97,255,0.08)); box-shadow: 0 10px 40px rgba(123,97,255,0.3); }
+
+    .btn-test::before { background: linear-gradient(135deg, rgba(255,100,150,0.18), rgba(255,100,150,0.05)); }
+    .btn-test .btn-icon { background: linear-gradient(135deg, #ff6496, #cc3366); }
+    .btn-test:hover { box-shadow: 0 10px 40px rgba(255,100,150,0.25); }
+    .btn-test.active { background: linear-gradient(135deg, rgba(255,100,150,0.2), rgba(255,100,150,0.08)); box-shadow: 0 10px 40px rgba(255,100,150,0.3); }
+
+    .btn-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .btn-label { flex: 1; text-align: left; }
+
+    .btn-arrow {
+      font-size: 18px;
+      opacity: 0.4;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .nav-btn:hover .btn-arrow, .nav-btn.active .btn-arrow {
+      opacity: 1;
+      transform: translateX(4px);
+    }
+
+    /* ── RIGHT PANEL ────────────────────────────── */
+    .right {
+      width: 55%;
+      background: linear-gradient(145deg, #e8f7ff 0%, #d0eeff 40%, #c5e8ff 100%);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 40px 44px;
+      overflow: hidden;
+    }
+
+    /* decorative circles */
+    .right::before {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(0,160,220,0.12) 0%, transparent 70%);
+      top: -100px; right: -80px;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .right::after {
+      content: '';
+      position: absolute;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(100,180,255,0.15) 0%, transparent 70%);
+      bottom: -60px; left: -40px;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .right-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 32px;
+      position: relative; z-index: 1;
+    }
+
+    .right-header-icon {
+      width: 52px; height: 52px;
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+      transition: background 0.4s ease;
+    }
+
+    .right-header-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--text-dark);
+      transition: color 0.3s;
+    }
+
+    .right-header-text p {
+      font-size: 13px;
+      color: #5a7a9a;
+      margin-top: 2px;
+    }
+
+    /* CONTENT AREA */
+    .content-area {
+      flex: 1;
+      position: relative; z-index: 1;
+      overflow-y: auto;
+    }
+
+    .content-card {
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 28px 32px;
+      border: 1px solid rgba(255,255,255,0.9);
+      box-shadow: 0 8px 32px rgba(0,100,180,0.1);
+      margin-bottom: 16px;
+      animation: fadeUp 0.4s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .content-card h3 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    .content-card p, .content-card li {
+      font-size: 14.5px;
+      color: #3a5a7a;
+      line-height: 1.65;
+    }
+
+    .content-card ul { padding-left: 18px; }
+    .content-card ul li { margin-bottom: 6px; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    /* topic badge colors */
+    .badge-blue  { background: rgba(0,180,255,0.15); color: #006699; }
+    .badge-purple{ background: rgba(123,97,255,0.15); color: #5533cc; }
+    .badge-pink  { background: rgba(255,80,130,0.15); color: #cc2255; }
+
+    /* test specific */
+    .test-option {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.6);
+      border: 1.5px solid rgba(200,230,255,0.8);
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-size: 14px; color: #2a4a6a; font-weight: 600;
+    }
+    .test-option:hover { background: rgba(0,180,255,0.1); border-color: rgba(0,180,255,0.4); }
+    .test-option.correct { background: rgba(0,200,120,0.15); border-color: rgba(0,200,120,0.5); color: #006633; }
+    .test-option.wrong   { background: rgba(255,80,80,0.12); border-color: rgba(255,80,80,0.4);  color: #993322; }
+
+    .option-circle {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: rgba(0,140,200,0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 800; color: #0077aa;
+      flex-shrink: 0;
+    }
+
+    .score-bar-wrap { margin-top: 14px; }
+    .score-label { font-size: 13px; color: #5a7a9a; margin-bottom: 6px; display: flex; justify-content: space-between; }
+    .score-bar { height: 8px; background: rgba(0,0,0,0.08); border-radius: 10px; overflow: hidden; }
+    .score-fill { height: 100%; border-radius: 10px; background: linear-gradient(90deg,#00d4ff,#7b61ff); transition: width 0.8s cubic-bezier(.4,0,.2,1); }
+
+    .hidden { display: none; }
+
+    /* scrollbar */
+    .content-area::-webkit-scrollbar { width: 5px; }
+    .content-area::-webkit-scrollbar-track { background: transparent; }
+    .content-area::-webkit-scrollbar-thumb { background: rgba(0,140,200,0.25); border-radius: 10px; }
+
+    /* welcome state */
+    .welcome {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      height: 100%; gap: 16px; text-align: center;
+    }
+    .welcome-icon { font-size: 64px; line-height: 1; }
+    .welcome h3 { font-family:'Playfair Display',serif; font-size:22px; font-weight:900; color: var(--text-dark); }
+    .welcome p  { font-size:14px; color:#5a7a9a; max-width:280px; line-height:1.6; }
+  </style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- ═══ LEFT PANEL ═══ -->
+  <div class="left">
+    <div class="left-logo">Mobil Ilovalar</div>
+
+    <div class="left-title">
+      Mavzu<br/><span>MAVZU</span>
+    </div>
+
+    <div class="left-divider"></div>
+
+    <div class="nav-buttons">
+      <button class="nav-btn btn-maruza" onclick="showSection('maruza', this)">
+        <div class="btn-icon">📖</div>
+        <span class="btn-label">Maruza</span>
+        <span class="btn-arrow">→</span>
+      </button>
+
+      <button class="nav-btn btn-amaliyot" onclick="showSection('amaliyot', this)">
+        <div class="btn-icon">💻</div>
+        <span class="btn-label">Amaliyot mashqlar</span>
+        <span class="btn-arrow">→</span>
+      </button>
+
+      <button class="nav-btn btn-test" onclick="showSection('test', this)">
+        <div class="btn-icon">✅</div>
+        <span class="btn-label">Test</span>
+        <span class="btn-arrow">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══ RIGHT PANEL ═══ -->
+  <div class="right">
+    <!-- Header -->
+    <div class="right-header">
+      <div class="right-header-icon" id="headerIcon" style="background:linear-gradient(135deg,#b8e0ff,#80c8f8)">🎓</div>
+      <div class="right-header-text">
+        <h2 id="headerTitle">Kursga Xush Kelibsiz</h2>
+        <p id="headerSub">Chap paneldan bo'lim tanlang</p>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="content-area">
+
+      <!-- WELCOME -->
+      <div id="section-welcome">
+        <div class="welcome">
+          <div class="welcome-icon">📱</div>
+          <h3>Mobil Ilovalar Kursi</h3>
+          <p>Maruza, amaliyot yoki test bo'limlaridan birini tanlang va o'rganishni boshlang!</p>
+        </div>
+      </div>
+
+      <!-- MARUZA -->
+      <div id="section-maruza" class="hidden">
+        <div class="content-card">
+          <h3>📖 1-Mavzu:3. MVC arxitekturasida oddiy dasturga misol <span class="badge badge-blue">kirish</span></h3>
+         <h3> 1. Model-koʻrinish-nazoratchi arxitekturasi. Android ilovalari odatda “Model-koʻrinish-nazoratchi” (MVC – “model-view-controller”) arxitektura shabloniga muvofiq ishlab chiqiladi. Ushbu shablon dasturning alohida qatlamlari mas'uliyatini shunday ajratish imkoniyatini beradiki, bunda dastur kodni qoʻllab-quvvatlash soddalashadi va oʻzgartirish osonlashadi.
+MVC atamasidagi model axborotni saqlash va qayta ishlash uchun mas'ul boʻlgan biznes-mantiqiy darajadir. Ushbu qatlam ma’lumotlarning taqdimoti yoki foydalanuvchining ilova bilan oʻzaro munosabati haqida hech qanday taxmin qilmasligi kerak. Bu potentsial model sinflaridan qayta foydalanishga imkon beradi, shu jumladan ular ishlab chiqilganidan boshqa platformalarda xam.
+Koʻrinish(View) - bu displeyning tasvirlash darajasi. U model ma’lumotlarini koʻrsatish uchun javobgardir. Ushbu darajaga tegishli sinflar, qoida tariqasida, platforma vidjetlari hisoblanadi yoki ulardan meros qilib olinadi. Koʻrinish ma’lumotlar uchun modelga murojaat qilishi mumkin, ammo model koʻrinishga bevosita bogʻliq boʻlmasligi kerak.
+Nazoratchi(Controller) - foydalanuvchi bilan oʻzaro aloqa qilish uchun mas'ul boʻlgan qatlam. Bu daraja foydalanuvchi hodisalariga ishlov beruvchilarini va koʻpincha, barcha tizim komponentlarini bir butunga (glue code deb ataladigan) bogʻlaydigan kodni oʻz ichiga oladi. MVC ning oʻziga xos amalga oshirilishiga qarab, koʻrinish darajalari va nazoratchilari alohida yoki birlashtirilgan sinflar boʻlishi mumkin. Nazoratchi odatda modelga bogʻliq boʻladi, biroq koʻrinishda boʻlgani kabi, model xam muayyan kontroller sinflariga havolalarni saqlamasligi kerak.
+<h3>2. Loyiha yaratish. Ushbu boʻlimdan boshlab MVC arxitekturasi asosida oddiy Android ilovasini yaratish jarayoni bosqichma-bosqich tasvirlangan. Bu misol, bir tomondan, Android ilovalarini ishlab chiqish uchun foydalaniladigan standart vositalar (masalan, resurslar va faollikning hayotiy sikli hodisalari ishlov beruvchilari) haqida qisqacha ma’lumot beradi, ikkinchi tomondan, Android platformasida MVC loyihalash shablonini amalga oshirishni namoyish etadi.
+Ishlab chiqilayotgan dastur juda oddiy. U “Hisoblagich” deb ataladi va hisoblagich qiymatini mos ravishda bittaga oshirish va uni nolga qaytarish uchun ikkita tugmachani oʻz ichiga olgan bitta ekrandan iborat. Ilovaning skrinshoti 3.1. rasmda koʻrsatilgan. 
+
+Rasm. 3.1. Emulyatorda ishlaydigan hisoblagich ilovasi
+Loyiha 1.3-bandda tavsiflanganidek, buyruq qatorida yoki ixtiyoriy kompyuterga oʻrnatilgan integratsiyalashgan dasturlash muhitidan foydalangan holda yaratilgan deb taxmin qilinadi.
+Aniqlik uchun loyihaning ildiz paketi ru.uniyar.ac.counter deb nomlanadi (barcha dastur sinflari unda joylashtiriladi) va asosiy faollik sinfi esa MainActivity deb nomlanadi. Malumot uchun, quyida yaratilgan loyihaning manifest fayli keltirilgan.
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+     package="ru.ac.uniyar.counter"
+     android:versionCode="1"
+     android:versionName="1.0">
+   <application android:label="@string/app_name"
+  android:icon="@drawable/ic_launcher">
+     <activity android:name="MainActivity"
+android:label="@string/app_name">
+       <intent filter>
+  <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+       </intent filter>
+     </activity>
+   </application>
+</manifest>
+<h3>3. Foydalanuvchi interfeysini yaratish. Android platformasida ilovaning foydalanuvchi interfeysi ikki usulda yaratilishi mumkin: deklarativ ravishda XML resurslar faylida va imperativ(majburiy) ravishda kodni operatorlar yordamida yaratish va interfeys elementlarini joylashtirishdan foydalanish orqali. Amalda, birinchi usul deyarli har doim qoʻllaniladi, chunki u qulayroq va vizual interfeys yaratish vositalari bilan qoʻllab-quvvatlanadi.
+Bizning misolimizda asosiy faollik interfeysi tavsif fayli sukut boʻyicha main.xml nomi ostida yaratilgan va loyiha katalogining res/layout katalog ostisida joylashgan. Hisoblagich qiymatini koʻrsatish uchun yorliq va hisoblagich qiymatini bittaga oshirish va uni qayta oʻrnatish uchun ikkita tugmani qoʻshish orqali uni tahrirlash kerak. Tahrirlashdan soʻng ushbu fayl quyidagicha koʻrinadi:
+<p>xml version="1.0" encoding="utf 8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:orientation="vertical"
+  android:layout_width="fill_parent"
+  android:layout_height="fill_parent"
+  android:padding="5dp">
+  <TextView
+       android:layout_width="wrap_content"
+       android:layout_height="wrap_content"
+       android:text="0"
+       android:id="@+id/counterText" android:layout_gravity="center"
+       android:textSize="48dp"/>
+  <LinearLayout
+       android:orientation="horizontal"
+       android:layout_width="fill_parent"
+       android:layout_height="fill_parent" 
+       android:padding="5dp">
+    <Button
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="wrap_content"
+        android:text="+1"
+        android:id="@+id/increaseButton"/>
+    <Button
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="wrap_content"
+        android:text="Reset"
+        android:id="@+id/resetButton"/>
+   </LinearLayout>
+</LinearLayout>
+Yuqoridagi misolda XML hujjatining ildiz elementi <LinearLayout> elementidir. U konteyner boʻlib, ichki elementlarni qator yoki ustunga joylashtirish uchun moʻljallangan. Bu holda, android:orientation xususiyatining qiymati verticalga teng boʻlgan holda, ichki oʻrnatilgan <TextView> va <LinearLayout> elementlari android:padding=“5dp” (dp - density-independent pixel) miqdorida matn atrofidan joy tashlash qiymati bilan ustun boʻylab joylashadi.  
+Ichki <TextView> elementi hisoblagich joriy qiymatini aks ettiruvchi matn maydonidir. Element xususiyatlariga koʻra, bu maydon markazlashtirilgan, matnning oʻlchami 48 dp va boshlangʻich qiymati “0” dir. Bundan tashqari, matn maydonida dastur kodidan ushbu maydonga murojaatni ta’minlash uchun zarur boʻlgan counterText identifikatori mavjud.
+Oʻrnatilgan <LinearLayout> elementi oʻz elementlarini gorizontal ravishda bir xil 5 dp chekinish bilan joylashtiradi. Konteyner elementlari sifatida “+1” va “Reset” tugmalari mos ravishda increaseButton va resetButton identifikatorlari yordamida ishlaydi. Tugmalar konteynerning butun boʻsh gorizontal maydonini 1:1 nisbatda taqsimlaydi, bu ularning android:layout_weight atributining qiymati bilan belgilanadi. Eslatib oʻtamizki, ushbu atributdan foydalanilganda unga toʻgʻridan-toʻgʻri kiritilgan tugmalar kengligi uchun qiymatlar ishlatilmaydi va u 0 ga teng deb olingan.
+Yuqoridagi misol XML resurslar faylida elementlarni joylashtirish qanday amalga oshirilishi haqida tushuncha beradi. Bunday resurs fayllari odatda vizual foydalanuvchi interfeysi yaratuvchisi tomonidan yaratilgan boʻlsa-da, xatolarni muvaffaqiyatli topish va murakkab interfeyslarni samarali yaratish uchun ularning tuzilishini XML belgilash darajasida tushunish foydalidir.
+3.4. XML faylidan foydalanuvchi interfeysini yuklash va uning komponentlariga kirish. Faollikning foydalanuvchi interfeysini tavsiflovchi XML fayli yaratilgandan soʻng, uni dastur kodidan yuklash kerak. Bu odatda faollik sinfining onCreate() usulida amalga oshiriladi:
+@Override
+public void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    setContentView(R.layout.main);
+}
+Ushbu usulning birinchi qatori hayot siklini barcha callback usullari uchun zarur boʻlgan superklassning onCreate() usulini chaqiradi. Ikkinchi qatorda faollikning foydalanuvchi interfeysi tavsifini layout/main.xml resurslar faylidan yuklanishi kerakligini bildiradi. Resurs faylining joylashuvi va nomi maxsus identifikator (bizning holda R.layout.main) yordamida belgilanadi, u avtomatik ravishda hosil qilingan R sinfidan oʻzgarmas sifatida olinadi. Bu sinf har gal loyiha qurilganida  qaytadan yaratiladi, shuningdek, integrallashtirilgan muhitdan foydalangan holda resurs fayllariga oʻzgartirishlar kiritilgandan keyin xam qaytadan yaratiladi. R sinfini oʻz ichiga olgan fayl loyiha katalogining gen ichki katalogida joylashgan boʻlishi va lahjalarini nazorat qilish tizimida saqlanmasligi kerak.
+Bundan tashqari, faollik sinfining onCreate() usulida, qoida tariqasida, interfeys elementlarining Java ob’yektlariga havolalar soʻraladi, keyinchalik ularga dastur kodidan kirish kerak boʻladi. Ushbu havolalar findViewById() usulini chaqirish orqali olinadi va odatda faollik sinfi maydonlarida saqlanadi.
+Yuqorida aytilganlarning barchasini hisobga olgan holda MainActivity.java fayli quyidagicha koʻrinishi mumkin:
+public class MainActivity extends Activity {
+private TextView counterText;
+private Button increaseButton, resetButton;
+@Override
+public void onCreate(Bundle savedInstanceState) {
+super.onCreate(savedInstanceState);
+setContentView(R.layout.main);
+counterText = (TextView) findViewById(R.id.counterText);
+increaseButton = (Button) findViewById(R.id.increaseButton);
+resetButton = (Button) findViewById(R.id.resetButton);
+}
+}
+XML faylidagi tegishli elementlarning android:id xususiyatining qiymatlari sifatida belgilangan identifikatorlar qaysi interfeys elementlarini olish kerakligini aniqlash uchun foydalanilishini unutmang.
+3.5. Foydalanuvchi interfeysi elementlari hodisalarini boshqarish. Ushbu misolda ikkita “+1” va “Reset” tugmalaridan foydalanuvchi interfeysi hodisalarni boshqarish va ushbu tugmalarni bosishga javoban kerakli harakatlarni bajarish kerak. Ushbu muammoni hal qilishning ikki yoʻli mavjud.
+Birinchi usul toʻgʻridan-toʻgʻri koddan tugmaga ishlov beruvchisini qoʻshishdir. Buning uchun quyidagi amallarni bajarish kerak:
+1) Button.OnClickListener tinglovchi interfeysini amalga oshiruvchi sinfni aniqlash;
+2) ushbu interfeys tomonidan aniqlangan onClick() usulini amalga oshirish;
+3) tinglovchilar sinfining ob’yektini yarating va uni tugmani bosish moslamasi sifatida oʻrnating.
+Odatda, ichki oʻrnatilgan anonim sinf ishlov beruvchi vazifasini bajaradi. Uning ishlatilishi koddagi barcha uchta amalni eng ixcham tarzda amalga oshirish imkonini beradi. Hodisani boshqarish uchun anonim sinfdan foydalanib “+1” tugmasini bosish kodini bajaramiz:
+@Override
+public void onCreate(Bundle savedInstanceState) {
+   // …
+   increaseButton.setOnClickListener(new Button.OnClickListener() {
+      @Override
+      public void onClick(View v) {
+             onIncreaseButtonClick(v);
+      }
+   });
+}
+private void onIncreaseButtonClick(View v) {
+    // handler code here
+}
+Oʻrnatilgan sinflarning sintaksisi juda ogʻir boʻlgani uchun, haqiqiy hodisalarni qayta ishlash kodi MainActivity sinfining alohida onIncreaseButtonClick() usuliga oʻtkazilgan. Ushbu yondashuvga amal qilish tavsiya etiladi, chunki u kodni oʻqilishini qulay shaklga keltiradi.
+Hodisani boshqarishning ikkinchi usuli deklarativdir. Bu MainActivity sinfidagi hodisalarni qayta ishlash usulining nomi oddiygina main.xml faylidagi <Button> elementining tegishli atributida koʻrsatilganligidan iborat:
+<Button
+  android:layout width="0dp" android:layout weight="1"
+  android:layout height="wrap content" android:text="+1"
+  android:id="@+id/increaseButton"
+  android:onClick="onIncreaseButtonClick" />
+Shuni ta’kidlash kerakki, bu holda MainActivity sinfidagi ishlov beruvchi usuli ochiq (public) deb e’lon qilinishi va Button.Listener sinfidagi mos ishlov beruvchi usuli bilan bir xil argumentlarni olishi kerak:
+public void onIncreaseButtonClick(View v) {
+   // handler code here
+}
+Ushbu qayta ishlash usuli oddiyroq boʻlib, u onCreate() usuli kodiga oʻzgartirish kiritishni talab qilmaydi, ammo uning kichik kamchiligi bor: ishlov berish usulini aniqlashda xatolik yuz berganda (nomdagi xatolik, notoʻgʻri argument turlari va boshqalar), bu xatolik faqat dasturni bajarish paytida ishlov beruvchini chaqirishga urinishda aniqlanadi. Birinchi usulda bunday kamchilik yoʻq va uni ishlatishda bunday turdagi barcha xatoliklar kompilyatsiya bosqichida aniqlanadi.
+3.6. Hisoblagich modeli. Bizning muammomizni hal qilish uchun MVC arxitekturasiga muvofiq, ma’lumotlarni saqlaydigan va dasturning biznes mantigʻini oʻz ichiga olgan model darajasidagi sinfni aniqlash kerak, bu holda hisoblagichni oshirish va tiklash operatsiyalarini bajarishga toʻgʻri keladi. Eng oddiy holatda, bunday model quyidagicha koʻrinishi mumkin:
+package ru.ac.uniyar.counter;
+public class Counter {
+  private int value = 0;
+  public int getValue() { return value; }
+  public void increase() { value++; }
+  public void reset() { value = 0; }
+}
+3.7. Modelni kontrollerga joylashtirish. Oldingi boʻlimda keltirilgan model passiv boʻlgani uchun (ya’ni, koʻrinishga va kontrollerga oʻzining oʻzgarishlari haqida xabar bera olmaydi), MVC ning ushbu koʻrinishida model oʻzgarganda koʻrinishni yangilash uchun kontroller javobgardir. Ushbu misolda MainActivity faolligi kontroller vazifasini bajaradi va ushbu faollikning counterText matn maydoni koʻrinish sifatida ishlaydi.
+Dastlab, hisoblagich maydonini MainActivity sinfiga qoʻshamiz va uni ishga tushiramiz:
+public class MainActivity extends Activity {
+   // …
+   private Counter counter = new Counter();
+   // …
+}
+Keyinchalik, main.xml faylida tugmani bosish uchun ikkita usulining nomlarini koʻrsatamiz:
+<Button android:id="@+id/increaseButton"
+   android:layout width="0dp" android:layout weight="1"
+   android:layout height="wrap_content" android:text="+1"
+   android:onClick="onIncreaseButtonClick" />
+<Button android:id="@+id/resetButton"
+   android:layout width="0dp" 
+   android:layout weight="1"
+   android:layout height="wrap_content" android:text="Reset"
+   android:onClick="onResetButtonClick" />
+Va nihoyat, MainActivity sinfida ushbu usullarning amalga oshirilishini aniqlaymiz:
+public void onIncreaseButtonClick(View v) {
+  counter.increase();
+  counterText.setText(String.valueOf(counter.getValue()));
+}
+public void onResetButtonClick(View v) {
+  counter.reset();
+  counterText.setText(String.valueOf(counter.getValue()));
+}
+Yuqoridagi ishlov beruvchilar ma’lumotlarni kerakli tarzda oʻzgartirish (hisoblagich qiymatini oshirish yoki uni qayta tiklash), shuningdek joriy qiymatni olish uchun modelga murojaat qiladi. Oxirgi harakat koʻrinish tarkibini yangilash uchun zarur.
+Hisoblagich ilovasi tayyor boʻldi. Kompilyatsiya qilingach ya’ni yigʻilib joylashtirilgach, emulyator yoki Android qurilmasi ekrannida 3.1.-rasmda tasvirlanganidek koʻrinish paydo boʻlishi kerak.  
+3.8. Faol model. Yuqorigi boʻlimlarda tasvirlangan hisoblagich ilovasini amalga oshirish, kontrollerdagi barcha model oʻzgarishlarini kuzatib borish va shunga mos ravishda koʻrinishni yangilab turish kabi kamchiliklarga ega. Murakkab ilovalarda bu jiddiy muammoga aylanishi mumkin, ya’ni kontroller kodini sezilarli darajada ortiqcha yuklanishiga sabachi boʻladi. Uni hal qilish uchun passiv model oʻrniga faol modeldan foydalanish mumkin, ya’ni bunday model oʻzidagi oʻzgarishlar haqida tinglovchilarni oʻzi xabardor qilib turadi.
+Faol modeldagi xabarlarni e’lon qilib borish, Android foydalanuvchi interfeysi komponentlaridagi hodisalarga ishlov beruvchilarini amalga oshirishga oʻxshaydi. Faol model kodini koʻrib chiqamiz:
+package ru.ac.uniyar.counter;
+public class Counter{
+public interface OnModificationListener {
+void onModification(Counter sender);
+}
+private int value = 0;
+private OnModificationListener listener = null;
+public void setOnModificationListener(OnModificationListener listener) {
+this.listener = listener;
+}
+public int getValue() {
+return value;
+}
+public void increase() {
+value++;
+if (listener != null) { listener.onModification(this); }
+}
+public void reset() {
+value = 0;
+if (listener != null) f listener.onModification(this); }
+}
+}
+Model sinfi ichida Counter.OnModificationListener maxsus tinglovchi interfeysi aniqlangan. Ushbu interfeys xabarlarni olishi kerak boʻlgan tinglovchi ob’yekti tomonidan amalga oshirilishi kerak (bunday ob’yekt MVC arxitekturasida koʻrinish yoki kontroller bilan bogʻliq boʻlgan sinf boʻlishi mumkin). Ushbu ob’yekt oʻzini tinglovchi sifatida roʻyxatdan oʻtkazish uchun modelning setOnModificationListener() usulini ham chaqirishi kerak. Roʻyxatdan oʻtish vaqtida model tinglovchiga oʻtkazilgan havolani onModificationListener maydonida saqlaydi.
+Har safar value maydonining qiymati oʻzgarganda, model saqlangan tinglovchi ob’yektida onModification() interfeys usulini chaqiradi va shu bilan tinglovchi javob berishi mumkin boʻlgan bildirishnomani yuboradi, masalan, ekrandagi tasvirni qayta chizish kabi.
+3.9. Faol modeldan foydalanish uchun faollik sinfini oʻzgartirish. Faol modeldan foydalanganda, faollik sinfi kodiga uchta oʻzgartirish kiritishingiz kerak: modelni oʻzgartirish ishlov beruvchisini roʻyxatdan oʻtkazish, ushbu ishlov beruvchi uchun kodni amalga oshirish va model oʻzgarganda majburiy koʻrinish yangilanishini oʻchirib tashlash.
+Biz model ishlov beruvchisini boshqaruvni faollik sinfining mos keladigan usuliga oʻtkazadigan ichki sinf sifatida amalga oshiramiz:
+@Override
+public void onCreate(Bundle savedInstanceState)
+{
+    // …
+   counter.setOnModificationListener(new Counter.OnModificationListener() {
+@Override
+public void onModification(Counter sender) {
+updateCounterView();
+}
+   });
+}
+Koʻrinib turibdiki, qoʻllaniladigan yondashuv 3.5-boʻlimdagi hodisalarni qayta ishlashning birinchi usuli bilan toʻliq mos keladi, hodisani qayta ishlash MainActivity sinfining updateCounterView() usuliga oʻtkazish bilan. Ushbu usulni amalga oshirish quyidagicha koʻrinadi:
+public void updateCounterView() {
+counterText.setText(String.valueOf(counter.getValue()));
+}
+“+1” va “Reset” tugmachalarini qayta ishlash operatorlaridan koʻrishni yangilash operatorlarini olib tashlash qoldi, chunki yangilash endi model oʻzgarganda avtomatik ravishda chaqiriladigan updateCounterView() usuli bilan amalga oshiriladi.
+Keraksiz kodni olib tashlaganingizdan soʻng, yuqoridagi ishlov beruvchilar quyidagicha koʻrinadi:
+public void onIncreaseButtonClick(View v) {
+   counter.increase();}
+}
+public void onResetButtonClick(View v) {
+   counter.reset();
+}
+Shu bilan passiv modelni faol bilan almashtirish yakunlanadi. Ushbu boʻlimda oʻrnatilgan dastur passiv modelli dastur bilan bir xil ishlashiga ishonch hosil qilish mumkin.
+3.10. Faol va passiv modellarning afzalliklari va kamchiliklari. Bir xil modelning ikki xil amalga oshirilishini solishtiramiz va uning asosida ushbu modellardan foydalanishning afzalliklari va kamchiliklarini shakllantirishga harakat qilamiz, shuningdek, qanday hollarda ulardan biriga ustunlik berish kerakligini aniqlaymiz.
+Passiv (3.6-boʻlim.) va faol (3.8-boʻlim.) modellarning sinflarini hisobga olsak, faol model passivga qaraganda ancha murakkabroq ekanligini koʻrish oson, ya’ni bu holda qoʻshimcha ravishda tinglovchiga havolani saqlash uchun maydon, ushbu maydonni oʻrnatish uchun usul va model oʻzgarishining barcha holatlarida tinglovchi xabarnomalari kodini qoʻshish kerak bi’ladi. Bundan tashqari, faol modeldan foydalanganda, passiv modelda mavjud boʻlmagan faollik sinfining onCreate() usulida tinglovchini roʻyxatga olish kodi kerak boʻladi.
+Biroq, faol modelni amalga oshirishning murakkabligiga qaramay, u ham muhim afzalliklarga ega: undan foydalanish tufayli model oʻzgarganda koʻrinishni yangilash xaqida bosh qotirishning hojati yoʻq. Model oʻzgarishlari kodda lokalizatsiya qilinmaganda, bu xususiyat ayniqsa qimmatli boʻladi. Misol sifatida, foydalanuvchiga tarmoq orqali qandaydir oʻyin oʻynash imkonini beruvchi dasturni koʻrib chiqamiz. Modeldagi oʻzgarishlar (oʻyin maydoni) bu holda grafik foydalanuvchi interfeysi orqali ham, tarmoq oʻzaro ta’siri moduli orqali ham sodir boʻlishi mumkin. Agar ushbu vaziyatda faol model ishlatilmasa, tarmoq aloqasi kodi tasvirlarni amalga oshiradigan kodga bogʻliq boʻlishi mumkin va bu MVC arxitektura shablonining talablarini buzishi mumkin. Faol modeldan foydalanganda modelni oʻzgartirish kodi koʻrinishni yangilash kodidan ajratiladi va tinglovchilarni oʻrnatish kontrollerda amalga oshiriladi, bu model koʻrinishning aniq ajratilishi tufayli dasturni kontseptual jihatdan yanada tushunarli qiladi. 
+Yuqoridagilardan kelib chiqib, biz model turini tanlash boʻyicha quyidagi fikrlarni shakllantirishimiz mumkin. Agar model oʻzgarishlari kodda lokalizatsiya qilingan boʻlsa va katta hajmni tashkil qilmasa, unda passiv model yetarli boʻlishi mumkin. Aks holda, faol modeldan foydalanish kerak va tinglovchilar bilan ishlash uchun kod yozish qoʻshimcha harakatlar kodning oshkoraligi va yuqori ishonchliligi bilan qoplanadi.
+3.11. Ekran yoʻnalishini oʻzgartirish bilan ishlash. Ishlab chiqilgan ilovada dastur ishlayotgan qurilmani aylantirish, yoki  emulyatorda Ctrl+F11 yoki Ctrl+F12 tugmalar birikmalari yordamida aylanishni taqlid qilish orqali osongina aniqlash mumkin boʻlgan nuqson bor. Bunday xolda hisoblagichning qiymati nolga oʻzgarishini koʻrish oson. Buning sababi shundaki, aylantirilganda, faollik yoʻq qilinadi va qayta yaratiladi, bunda faollik sinfining yangi namunasi hisoblagich qiymati nolga teng boʻlgan yangi modelni yaratadi.
+Ushbu kamchilikni bartaraf etish uchun faollikni yoʻq qilishdan oldin modelning holatini saqlash va yangi namunani yaratgandan keyin uni tiklash kerak. Activity sinfidagi holatni saqlash uchun quyidagi usul taqdim etiladi
+protected void onSaveInstanceState(Bundle outState);
+Ushbu usul faollik namunasi yoʻq qilinganda chaqiriladi, lekin qayta yaratiladi, va lekin dastur ishini odatdagi tarzda tugatsa u chaqirilmaydi (masalan, agar foydalanuvchi “Back” tugmasini bossa). Argument sifatida onSaveInstanceState() usuliga oʻtkazilgan Bundle sinfining ob’yekti faollik qayta yaratilgandan keyin holatni tiklashi kerak boʻlgan ma’lumotlarni saqlash uchun moʻljallangan. Qayta tiklashning oʻzi quyidagi usulda 
+protected void onRestoreInstanceState(Bundle savedInstanceState);
+yoki onCreate() usulida amalga oshirilishi mumkin. Ikkala usulda ham onSaveInstanceState() usuli bilan saqlangan ma’lumotlar bilan Bundle sinfining ob’yektiga oʻtkaziladi. Agar ma’lumotlarni qayta tiklash talab etilmasa (ya’ni, konfiguratsiya oʻzgarishi tufayli uni qayta yaratish emas, balki faollik sinfining dastlabki yaratilishi sodir boʻlgan), onRestoreInstanceState() usuli chaqirilmaydi va onCreate() usuliga savedInstanceState parametrining qiymati sifatida null oʻtkaziladi.
+3.8-boʻlimdagi Counter sinfining amalga oshirilishi qiymatlarni faqat noldan hisoblashni nazarda tutganligi sababli, modelni ixtiyoriy qiymat bilan ishga tushirishga imkon beruvchi konstruktorni yaratish kerak. Bu holda sukut boʻyicha konstruktorni aniq belgilash kerak. Natijada, Counter sinfiga quyidagi oʻzgarishlar kiritilishi kerak:
+public class Counter {
+   private int value;
+   public Counter() { value = 0; }
+   public Counter(int initialValue) { value = initialValue; }
+   // …
+}
+Endi MainActivity sinfiga onSaveInstanceState() model holatini saqlaydigan usulini qoʻshamiz:
+@Override
+protected void onSaveInstanceState(Bundle bundle) {
+   super.onSaveInstanceState(bundle);
+   bundle.putInt("counterValue", counter.getValue());
+}
+OnCreate() faollikini ishga tushirish usuliga oʻzgartirishlar kiritish qoladi. Toʻliqlik ta’riflash uchun bu usulning toʻliq kodi keltiriladi:
+@Override
+public void onCreate(Bundle savedInstanceState) {
+   super.onCreate(savedInstanceState);
+   setContentView(R.layout.main);
+   if(savedInstanceState != null) {
+      counter = new Counter(savedInstanceState.getInt("counterValue"));
+   }
+   counterText = (TextView) findViewById(R.id.counterText);
+   updateCounterView();
+   counter.setOnModificationListener(new Counter.OnModificationListener() {
+      @Override
+      public void onModification(Counter sender) {
+          updateCounterView()
+     }
+  });
+}
+Kodda ikkita asosiy oʻzgarish mavjud. Ulardan birinchisi, faollikni qayta yaratish holatida parametrli konstruktor yordamida model ob’yektini yaratishdir (bu savedInstanceState parametrini null bilan solishtirish orqali aniqlanadi). Aks holda, sukut boʻyicha konstruktor tomonidan yaratilgan ob’yekt counter maydonida qoladi. Ikkinchi oʻzgarish updateCounterView() usulini chaqirishdir. Bu zarur, chunki  hisoblagichning boshlangʻich qiymati nolga teng boʻlmasligi mumkin, bu ushbu qiymatni koʻrsatiladigan matn maydoni uchun sukut boʻyicha qiymatga mos kelmasa. Yuqoridagi chaqiruv matn maydonini model holati bilan sinxronlashtirishga majbur qiladi, bu muammoni hal qilish uchun. 
+
+      <!-- AMALIYOT -->
+      <div id="section-amaliyot" class="hidden">
+        <div class="content-card">
+          <h3>💻 1-Topshiriq:  <span class="badge badge-purple">Oson</span></h3>
+          <ul>
+            <li></li>
+            <li></li>
+            <li> </li>
+            <li></li>
+          </ul>
+        </div>
+        <div class="content-card" style="animation-delay:.08s">
+          <h3>🔢 2-Topshiriq:<span class="badge badge-blue">O'rta</span></h3>
+          <ul>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+          </ul>
+        </div>
+        <div class="content-card" style="animation-delay:.16s">
+          <h3>📋 3-Topshiriq:  <span class="badge badge-pink">Murakkab</span></h3>
+          <ul>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- TEST -->
+      <div id="section-test" class="hidden">
+        <div class="content-card">
+          TESTKODI
+        </div>
+        <div class="content-card" style="animation-delay:.24s">
+          <h3>📊 Natija</h3>
+          <div class="score-bar-wrap">
+            <div class="score-label">
+              <span>To'g'ri javoblar</span>
+              <span id="scoreText">0 / 3</span>
+            </div>
+            <div class="score-bar"><div class="score-fill" id="scoreFill" style="width:0%"></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+  let correct = 0, answered = 0;
+
+  const configs = {
+    maruza: {
+      icon: '📖',
+      iconBg: 'linear-gradient(135deg,#00d4ff,#0099cc)',
+      title: 'Maruza',
+      sub: 'Nazariy bilimlar va tushunchalar'
+    },
+    amaliyot: {
+      icon: '💻',
+      iconBg: 'linear-gradient(135deg,#7b61ff,#4a3acc)',
+      title: 'Amaliyot',
+      sub: 'Amaliy topshiriqlar va loyihalar'
+    },
+    test: {
+      icon: '✅',
+      iconBg: 'linear-gradient(135deg,#ff6496,#cc3366)',
+      title: 'Test',
+      sub: 'Bilimlaringizni sinab ko\'ring'
+    }
+  };
+
+  function showSection(name, btn) {
+    // hide all
+    document.querySelectorAll('[id^="section-"]').forEach(s => s.classList.add('hidden'));
+    document.getElementById('section-' + name).classList.remove('hidden');
+
+    // active button
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    // update header
+    const c = configs[name];
+    document.getElementById('headerIcon').textContent = c.icon;
+    document.getElementById('headerIcon').style.background = c.iconBg;
+    document.getElementById('headerTitle').textContent = c.title;
+    document.getElementById('headerSub').textContent = c.sub;
+
+    // reset test
+    if (name === 'test') { correct = 0; answered = 0; updateScore(); }
+  }
+
+  function checkAnswer(el, isCorrect) {
+    // already answered this group?
+    const card = el.closest('.content-card');
+    if (card.dataset.done) return;
+    card.dataset.done = '1';
+    answered++;
+   el.classList.add(isCorrect ? 'correct' : 'wrong');
+    if (isCorrect) {
+      correct++;
+    } else {
+      // show correct
+      card.querySelectorAll('.test-option').forEach(opt => {
+        if (opt !== el) opt.style.opacity = '0.5';
+      });
+    }
+    updateScore();
+  }
+
+  function updateScore() {
+    const pct = answered ? Math.round((correct / 3) * 100) : 0;
+    document.getElementById('scoreText').textContent = correct + ' / 3';
+    document.getElementById('scoreFill').style.width = pct + '%';
+  }
+</script>
+</body>
+</html> hj;

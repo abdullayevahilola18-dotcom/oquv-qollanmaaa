@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elektron O‘quv Qo‘llanma</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Consolas', monospace;
+    background: #0a0f1c;
+    overflow: hidden;
+}
+
+/* HEADER */
+header {
+    height: 100vh;
+    background: linear-gradient(135deg, #0a0f1c, #11182e, #1f2a4d);
+    color: #00ffcc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    position: relative;
+}
+
+/* HARAKATLANUVCHI KOD FONI */
+.code-bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.code-line {
+    color: rgba(0,255,200,0.15);
+    font-size: 14px;
+    white-space: nowrap;
+    position: absolute;
+    animation: moveCode 6s linear infinite;
+}
+
+/* Har xil joylashuv */
+.code-line:nth-child(1) { top: 10%; left: -100%; }
+.code-line:nth-child(2) { top: 30%; left: -100%; animation-duration: 5s; }
+.code-line:nth-child(3) { top: 50%; left: -100%; animation-duration: 7s; }
+.code-line:nth-child(4) { top: 70%; left: -100%; animation-duration: 6s; }
+.code-line:nth-child(5) { top: 85%; left: -100%; animation-duration: 5s; }
+
+/* MATN */
+header h1, header h2, header p {
+    z-index: 1;
+    opacity: 0;
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+header p { animation-delay: 0.3s; color: #66ffe0; }
+header h1 { animation-delay: 0.6s; font-size: 42px; }
+header h2 { animation-delay: 1s; font-size: 24px; }
+
+/* TUGMA */
+.btn {
+    z-index: 1;
+    margin-top: 30px;
+    padding: 18px 55px;
+    font-size: 22px;
+    border: 2px solid #00ffcc;
+    border-radius: 40px;
+    background: transparent;
+    color: #00ffcc;
+    cursor: pointer;
+    transition: 0.3s;
+    animation: glow 1s infinite alternate;
+}
+
+.btn:hover {
+    background: #00ffcc;
+    color: #0a0f1c;
+    transform: scale(1.1);
+}
+
+/* Creator */
+.creator {
+    position: absolute;
+    bottom: 20px;
+    font-size: 14px;
+    color: #66ffe0;
+    z-index: 1;
+}
+
+/* ANIMATSIYALAR */
+@keyframes moveCode {
+    from { transform: translateX(0); }
+    to { transform: translateX(120%); }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 10px #00ffcc; }
+    to { box-shadow: 0 0 25px #00ffcc; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <!-- Kod fon -->
+    <div class="code-bg">
+        <div class="code-line">function startApp() { console.log("Hello World"); }</div>
+        <div class="code-line">let app = new MobileApp(); app.run();</div>
+        <div class="code-line">if(user.login){ openDashboard(); }</div>
+        <div class="code-line">const data = fetch(API_URL);</div>
+        <div class="code-line">&lt;button&gt;Kirish&lt;/button&gt;</div>
+    </div>
+
+    <p>MIRZO ULUG'BEK NOMIDAGI O'ZBEKISTON MILLIY UNIVERSITETI
+    AMALIY MATEMATIKA VA INTELEKTUALL TEXNOLOGIYALAR FAKULTETI</p>
+    <p>2026-yil</p>
+    <h1>" MOBIL ILOVALAR YARATISH" FANIDAN</h1>
+    <h2>ELEKTRON O'QUV QO'LLANMA</h2>
+
+      <button class="btn"onclick="window.location.href='body.html'">KIRISH</button>
+
+    <div class="creator">
+        YARATUVCHI: ABDULLAYEVA.H, UMIJONOVA.X, RAXMONOVA.D,  O'KTAMOV.A.
+        Z.SH.TO'LAGANOVNING "MOBIL ILOVALAR YARATISH" O'QUV QO'LLANMASI ASOSIDA
+    </div>
+
+</header>
+
+</body>
+</html>

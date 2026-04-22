@@ -1,0 +1,1165 @@
+<body>
+    <a href="body.html" class="back-btn">⬅️ Orqaga</a>
+   <!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4-Mavzu: View Sinfi va Uning Imkoniyatlari</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1c2128;
+    --border: #30363d;
+    --accent: #00d9a3;
+    --accent2: #4facff;
+    --accent3: #ff6b6b;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --code-bg: #0a0f15;
+    --heading-font: 'Sora', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--heading-font);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    position: fixed;
+    left: 0; top: 0;
+    width: 260px;
+    height: 100vh;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sidebar-header {
+    padding: 24px 20px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .course-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .sidebar-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  .nav-list {
+    list-style: none;
+    padding: 12px 0;
+    flex: 1;
+  }
+
+  .nav-list li a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 20px;
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: all 0.2s;
+    border-left: 3px solid transparent;
+  }
+
+  .nav-list li a:hover,
+  .nav-list li a.active {
+    color: var(--accent);
+    background: rgba(0,217,163,0.07);
+    border-left-color: var(--accent);
+  }
+
+  .nav-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    min-width: 28px;
+    background: rgba(0,217,163,0.12);
+    padding: 2px 5px;
+    border-radius: 4px;
+    text-align: center;
+  }
+
+  /* ── MAIN ── */
+  .main {
+    margin-left: 260px;
+    min-height: 100vh;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #0d1117 0%, #1a2332 50%, #0d1117 100%);
+    padding: 64px 60px 48px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, rgba(0,217,163,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 200px;
+    width: 280px; height: 280px;
+    background: radial-gradient(circle, rgba(79,172,255,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .mavzu-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,217,163,0.1);
+    border: 1px solid rgba(0,217,163,0.3);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-size: 38px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 14px;
+  }
+
+  .hero h1 span { color: var(--accent); }
+
+  .hero-desc {
+    font-size: 16px;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin-bottom: 32px;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .stat-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .stat-dot.blue { background: var(--accent2); }
+  .stat-dot.red { background: var(--accent3); }
+
+  /* ── CONTENT ── */
+  .content {
+    padding: 48px 60px 80px;
+    max-width: 860px;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    margin-bottom: 60px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.5s ease forwards;
+  }
+
+  .section:nth-child(1) { animation-delay: 0.1s; }
+  .section:nth-child(2) { animation-delay: 0.2s; }
+  .section:nth-child(3) { animation-delay: 0.3s; }
+  .section:nth-child(4) { animation-delay: 0.4s; }
+  .section:nth-child(5) { animation-delay: 0.5s; }
+  .section:nth-child(6) { animation-delay: 0.6s; }
+  .section:nth-child(7) { animation-delay: 0.7s; }
+  .section:nth-child(8) { animation-delay: 0.8s; }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+
+  .section-num {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--bg);
+    background: var(--accent);
+    padding: 4px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  .section-num.blue { background: var(--accent2); }
+  .section-num.red { background: var(--accent3); }
+
+  .section h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .section p {
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    font-size: 15px;
+  }
+
+  /* ── CODE ── */
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 20px 22px;
+    overflow-x: auto;
+    margin: 20px 0;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.7;
+    position: relative;
+  }
+
+  pre.output {
+    border-left-color: var(--accent2);
+  }
+
+  .code-label {
+    position: absolute;
+    top: 10px; right: 14px;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--accent);
+    background: rgba(0,217,163,0.1);
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  .code-label.out { color: var(--accent2); background: rgba(79,172,255,0.1); }
+
+  code {
+    font-family: var(--mono);
+    font-size: 13px;
+  }
+
+  .k { color: #ff7b72; }    /* keyword */
+  .t { color: #79c0ff; }    /* type */
+  .f { color: #d2a8ff; }    /* function */
+  .s { color: #a5d6ff; }    /* string */
+  .c { color: #8b949e; font-style: italic; } /* comment */
+  .n { color: var(--accent); } /* number/const */
+  .v { color: #e6edf3; }    /* variable */
+
+  /* ── INLINE CODE ── */
+  .inline-code {
+    font-family: var(--mono);
+    font-size: 13px;
+    background: rgba(0,217,163,0.1);
+    color: var(--accent);
+    padding: 2px 7px;
+    border-radius: 4px;
+    border: 1px solid rgba(0,217,163,0.2);
+  }
+
+  /* ── BULLET LIST ── */
+  .info-list {
+    list-style: none;
+    margin: 16px 0 20px;
+  }
+
+  .info-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 16px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: var(--text-muted);
+    transition: border-color 0.2s;
+  }
+
+  .info-list li:hover {
+    border-color: rgba(0,217,163,0.3);
+    color: var(--text);
+  }
+
+  .info-list li::before {
+    content: '›';
+    color: var(--accent);
+    font-size: 18px;
+    line-height: 1.3;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .info-list li strong {
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 13px;
+  }
+
+  /* ── CALLOUT ── */
+  .callout {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent2);
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin: 20px 0;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  .callout.warn { border-left-color: #f0883e; }
+  .callout.tip { border-left-color: var(--accent); }
+  .callout-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 8px;
+  }
+  .callout.tip .callout-title { color: var(--accent); }
+  .callout.warn .callout-title { color: #f0883e; }
+
+  /* ── RULES CARD ── */
+  .rules-grid {
+    display: grid;
+    gap: 12px;
+    margin: 20px 0;
+  }
+
+  .rule-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    transition: all 0.25s;
+  }
+
+  .rule-card:hover {
+    border-color: rgba(0,217,163,0.3);
+    background: #1e2530;
+  }
+
+  .rule-num {
+    font-family: var(--mono);
+    font-size: 20px;
+    font-weight: 800;
+    color: rgba(0,217,163,0.25);
+    min-width: 32px;
+    line-height: 1;
+    margin-top: 2px;
+  }
+
+  .rule-body {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border), transparent);
+    margin: 16px 0;
+  }
+
+  /* ── QUESTIONS ── */
+  .questions {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 30px;
+    margin-top: 8px;
+  }
+
+  .q-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .q-icon {
+    width: 36px; height: 36px;
+    background: rgba(0,217,163,0.1);
+    border: 1px solid rgba(0,217,163,0.3);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+
+  .q-title { font-size: 15px; font-weight: 700; }
+
+  .q-list {
+    list-style: none;
+    counter-reset: q;
+  }
+
+  .q-list li {
+    counter-increment: q;
+    padding: 10px 0 10px 36px;
+    position: relative;
+    font-size: 14px;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .q-list li:last-child { border-bottom: none; }
+
+  .q-list li::before {
+    content: counter(q);
+    position: absolute;
+    left: 0;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--bg);
+    background: var(--accent);
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    top: 12px;
+  }
+
+  /* ── TESTS ── */
+  .test-block {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+
+  .test-q {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 14px;
+    display: flex;
+    gap: 10px;
+  }
+
+  .test-qnum {
+    font-family: var(--mono);
+    font-size: 12px;
+    background: rgba(79,172,255,0.15);
+    color: var(--accent2);
+    padding: 3px 9px;
+    border-radius: 5px;
+    white-space: nowrap;
+    height: fit-content;
+    margin-top: 1px;
+  }
+
+  .test-options {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .test-options li {
+    padding: 10px 14px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-size: 13px;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .test-options li:hover {
+    border-color: rgba(79,172,255,0.4);
+    color: var(--text);
+  }
+
+  .test-options li.correct {
+    border-color: var(--accent);
+    background: rgba(0,217,163,0.07);
+    color: var(--accent);
+  }
+
+  .test-options li.wrong {
+    border-color: var(--accent3);
+    background: rgba(255,107,107,0.07);
+    color: var(--accent3);
+  }
+
+  .opt-letter {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--bg);
+    background: var(--text-muted);
+    width: 20px; height: 20px;
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s;
+  }
+.correct .opt-letter { background: var(--accent); }
+  .wrong .opt-letter { background: var(--accent3); }
+
+  /* ── INDEPENDENT TOPICS ── */
+  .topics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .topic-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--text-muted);
+    transition: all 0.2s;
+  }
+
+  .topic-card:hover {
+    border-color: rgba(79,172,255,0.3);
+    color: var(--text);
+  }
+
+  .topic-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  /* ── FOOTER ── */
+  .content-footer {
+    margin-top: 60px;
+    padding: 28px 30px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: gap;
+  }
+
+  .footer-nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    transition: all 0.2s;
+  }
+
+  .footer-nav a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .footer-nav a.next {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
+  }
+
+  .footer-nav a.next:hover {
+    background: #00f0b5;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .sidebar { width: 220px; }
+    .main { margin-left: 220px; }
+    .hero { padding: 40px 30px 32px; }
+    .content { padding: 36px 30px 60px; }
+    .hero h1 { font-size: 28px; }
+    .topics-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 680px) {
+    .sidebar { display: none; }
+    .main { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="course-label">Mobil Ilovalar</div>
+    <div class="sidebar-title">4-Mavzu: View Sinfi</div>
+  </div>
+  <ul class="nav-list">
+    <li><a href="#s41"><span class="nav-num">4.1</span> View sinfining maqsadi</a></li>
+    <li><a href="#s42"><span class="nav-num">4.2</span> Teginish hodisalari</a></li>
+    <li><a href="#s43"><span class="nav-num">4.3</span> Klaviatura hodisalari</a></li>
+    <li><a href="#s44"><span class="nav-num">4.4</span> Ierarxiya qoidalari</a></li>
+    <li><a href="#s45"><span class="nav-num">4.5</span> Vidjetlarda chizish</a></li>
+    <li><a href="#s46"><span class="nav-num">4.6</span> Savollar va mashqlar</a></li>
+    <li><a href="#s47"><span class="nav-num">4.7</span> Mustaqil ta'lim</a></li>
+    <li><a href="#s48"><span class="nav-num">4.8</span> Testlar</a></li>
+  </ul>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="mavzu-badge">📱 4-Mavzu</div>
+    <h1>View Sinfi va<br><span>Uning Imkoniyatlari</span></h1>
+    <p class="hero-desc">Android tizimidagi barcha vidjetlarning asosi — View sinfi, uning hodisalari va chizish imkoniyatlari batafsil ko'rib chiqiladi.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-dot"></span> 5 ta bo'lim</div>
+      <div class="stat"><span class="stat-dot blue"></span> Kod namunalari</div>
+      <div class="stat"><span class="stat-dot red"></span> 6 ta test savoli</div>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+   <!-- 4.1 -->
+    <div class="section" id="s41">
+      <div class="section-header">
+        <span class="section-num">4.1</span>
+        <h2>View Sinfining Maqsadi</h2>
+      </div>
+      <p>
+        <span class="inline-code">View</span> sinfi Android tizimidagi barcha vidjet sinflarining <strong>supersinfi</strong>dir, jumladan
+        <span class="inline-code">TextView</span>, <span class="inline-code">ImageView</span>, <span class="inline-code">Button</span> va boshqalar.
+        <span class="inline-code">View</span> sinfining har bir nusxasi ekranda ma'lum bir to'rtburchak sohani chizish, shuningdek, shu soha bilan bog'liq hodisalarni qayta ishlash uchun javobgardir.
+      </p>
+      <p>
+        Android uchun ilovalarni ishlab chiqishda, qoida tariqasida, <span class="inline-code">View</span> sinfining tayyor kutubxonasidagi subsinflaridan foydalaniladi. Biroq, ba'zi hollarda, o'ziga xos tashqi ko'rinish va harakatga ega bo'lgan komponentlar kerak bo'ladi.
+      </p>
+
+      <div class="callout tip">
+        <div class="callout-title">💡 Esda tuting</div>
+        Bunday komponentlar <span class="inline-code">View</span> sinfidan o'z sinfingizni meros qilib olish hamda chizish va/yoki hodisalarni qayta ishlash uchun mas'ul bo'lgan usullarni amalga oshirish orqali yaratiladi.
+      </div>
+
+      <p>View sinfi tomonidan boshqariladigan asosiy hodisalar:</p>
+      <ul class="info-list">
+        <li>Foydalanuvchi View mas'ul bo'lgan soha bilan <strong>o'zaro aloqada bo'lishi</strong></li>
+        <li><strong>Fokusni uzatish</strong> hodisasi</li>
+        <li><strong>Tugmachalarni bosish</strong> hodisasi</li>
+        <li><strong>Chizish</strong> hodisasi</li>
+      </ul>
+    </div>
+
+    <!-- 4.2 -->
+    <div class="section" id="s42">
+      <div class="section-header">
+        <span class="section-num blue">4.2</span>
+        <h2>Ekranga Teginish Hodisalari</h2>
+      </div>
+      <p>
+        Foydalanuvchi <span class="inline-code">View</span> sinfining ma'lum bir nusxasi egallagan ekrandagi sohaga tegsa, quyidagi usul bilan ishlov beriladigan hodisa sodir bo'ladi:
+      </p>
+
+      <pre><span class="code-label">Java</span><span class="k">public boolean</span> <span class="f">onTouchEvent</span>(<span class="t">MotionEvent</span> event);</pre>
+
+      <p>
+        Bundan tashqari, <span class="inline-code">View.OnTouchListener</span> turidagi tinglovchilar sinfi yordamida ham hodisani boshqarish mumkin:
+      </p>
+
+      <pre><span class="code-label">Java</span><span class="k">public boolean</span> <span class="f">onTouch</span>(<span class="t">View</span> v, <span class="t">MotionEvent</span> event);</pre>
+
+      <p><span class="inline-code">MotionEvent</span> sinfining asosiy xususiyatlari:</p>
+      <ul class="info-list">
+        <li><strong>x, y</strong> — vidjetning o'z koordinata tizimidagi teginish koordinatalari</li>
+        <li><strong>action</strong> — hodisa turi (ACTION_DOWN, ACTION_UP, ACTION_MOVE)</li>
+        <li><strong>pressure</strong> — ekrandagi bosim kuchi (0.0 dan 1.0 gacha)</li>
+        <li><strong>size</strong> — teginish maydoni o'lchami</li>
+      </ul>
+
+      <div class="callout">
+        <div class="callout-title">ℹ️ Hodisa turlari</div>
+        <ul style="list-style:none; display:flex; flex-direction:column; gap:6px;">
+          <li>• <span class="inline-code">ACTION_DOWN</span> — foydalanuvchi barmog'ini ekranga tegizganda</li>
+          <li>• <span class="inline-code">ACTION_UP</span> — foydalanuvchi barmog'ini ekrandan ko'targanda</li>
+          <li>• <span class="inline-code">ACTION_MOVE</span> — foydalanuvchi barmog'ini ekran bo'ylab harakatlantirganda</li>
+        </ul>
+      </div>
+
+      <p>Trayektoriya nuqtalarini olish uchun qo'llaniladigan usullar:</p>
+      <pre><span class="code-label">Java</span><span class="k">public final int</span>   <span class="f">getHistorySize</span>();
+       <span class="k">public final float</span> <span class="f">getHistoricalX</span>(<span class="k">int</span> index);
+<span class="k">public final float</span> <span class="f">getHistoricalY</span>(<span class="k">int</span> index);
+<span class="k">public final float</span> <span class="f">getHistoricalPressure</span>(<span class="k">int</span> index);
+<span class="k">public final float</span> <span class="f">getHistoricalSize</span>(<span class="k">int</span> pos);</pre>
+
+      <p>Teginish hodisalarini boshqarishga misol — jurnalda barcha voqealarni aks ettiruvchi <span class="inline-code">onTouch()</span> usuli:</p>
+
+      <pre><span class="code-label">Java</span><span class="n">@Override</span>
+<span class="k">public boolean</span> <span class="f">onTouch</span>(<span class="t">View</span> v, <span class="t">MotionEvent</span> event) {
+    <span class="k">float</span> x = event.<span class="f">getX</span>(), y = event.<span class="f">getY</span>();
+    <span class="k">switch</span> (event.<span class="f">getAction</span>()) {
+        <span class="k">case</span> <span class="t">MotionEvent</span>.ACTION_DOWN:
+            <span class="t">Log</span>.<span class="f">d</span>(<span class="f">getClass</span>().<span class="f">getSimpleName</span>(), <span class="s">"down: "</span> + x + <span class="s">", "</span> + y);
+            <span class="k">break</span>;
+        <span class="k">case</span> <span class="t">MotionEvent</span>.ACTION_UP:
+            <span class="t">Log</span>.<span class="f">d</span>(<span class="f">getClass</span>().<span class="f">getSimpleName</span>(), <span class="s">"up: "</span> + x + <span class="s">", "</span> + y);
+            <span class="k">break</span>;
+        <span class="k">case</span> <span class="t">MotionEvent</span>.ACTION_MOVE:
+            <span class="t">Log</span>.<span class="f">d</span>(<span class="f">getClass</span>().<span class="f">getSimpleName</span>(), <span class="s">"move: "</span>);
+            <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; event.<span class="f">getHistorySize</span>(); i++) {
+                <span class="t">Log</span>.<span class="f">d</span>(<span class="f">getClass</span>().<span class="f">getSimpleName</span>(), <span class="s">"-----"</span> +
+                    event.<span class="f">getHistoricalX</span>(i) + <span class="s">", "</span> + event.<span class="f">getHistoricalY</span>(i));
+            }
+            <span class="t">Log</span>.<span class="f">d</span>(<span class="f">getClass</span>().<span class="f">getSimpleName</span>(), <span class="s">"-----"</span> + x + <span class="s">", "</span> + y);
+            <span class="k">break</span>;
+    }
+    <span class="k">return true</span>;
+}</pre>
+
+      <p>Ilova natijasining namunasi:</p>
+      <pre class="output"><span class="code-label out">Natija</span><span class="c">18:32:30.270: DEBUG/MainActivity(1478): down: 241.0, 427.0</span>
+<span class="c">18:32:30.412: DEBUG/MainActivity(1478): up: 241.0, 427.0</span>
+<span class="c">18:32:31.740: DEBUG/MainActivity(1478): down: 137.0, 165.0</span>
+<span class="c">18:32:31.760: DEBUG/MainActivity(1478): move:</span>
+<span class="c">18:32:31.770: DEBUG/MainActivity(1478): ----- 137.0, 154.0</span>
+<span class="c">18:32:31.770: DEBUG/MainActivity(1478): move:</span>
+<span class="c">18:32:31.770: DEBUG/MainActivity(1478): ----- 139.0, 135.0</span>
+<span class="c">18:32:31.800: DEBUG/MainActivity(1478): move:</span>
+<span class="c">18:32:31.810: DEBUG/MainActivity(1478): ----- 147.0, 141.0</span>
+<span class="c">18:32:31.990: DEBUG/MainActivity(1478): up: 147.0, 141.0</span></pre>
+    </div>
+
+    <!-- 4.3 -->
+    <div class="section" id="s43">
+      <div class="section-header">
+        <span class="section-num">4.3</span>
+     <h2>Klaviatura Hodisalari</h2>
+      </div>
+      <p>
+        Klaviatura hodisalarini boshqarish juda kam uchraydi, chunki ko'pgina Android qurilmalarida apparat klaviaturasi yo'q. Biroq, bu imkoniyat <strong>"Menu"</strong> va <strong>"Back"</strong> kabi standart tugmalarni qayta ishlash uchun talab qilinishi mumkin.
+      </p>
+
+      <p>Klaviaturadan hodisalarni boshqarish uchun usullarni qayta aniqlash kerak:</p>
+
+      <pre><span class="code-label">Java</span><span class="k">public boolean</span> <span class="f">onKeyDown</span>(<span class="k">int</span> keyCode, <span class="t">KeyEvent</span> event);
+<span class="k">public boolean</span> <span class="f">onKeyUp</span>(<span class="k">int</span> keyCode, <span class="t">KeyEvent</span> event);</pre>
+
+      <p>Yoki <span class="inline-code">View.OnKeyEventListener</span> turidagi tinglovchini ro'yxatdan o'tkazish:</p>
+
+      <pre><span class="code-label">Java</span><span class="k">boolean</span> <span class="f">onKey</span>(<span class="t">View</span> v, <span class="k">int</span> keyCode, <span class="t">KeyEvent</span> event);</pre>
+
+      <p><span class="inline-code">KeyEvent</span> hodisa turlari:</p>
+      <ul class="info-list">
+        <li><strong>KeyEvent.ACTION_DOWN</strong> — tugmani bosish</li>
+        <li><strong>KeyEvent.ACTION_UP</strong> — tugmani qo'yib yuborish</li>
+        <li><strong>KeyEvent.ACTION_MULTIPLE</strong> — avtomatik takrorlash</li>
+      </ul>
+
+      <div class="callout warn">
+        <div class="callout-title">⚠️ Diqqat</div>
+        Klaviatura hodisalari faqat hozirda kiritish fokusiga ega vidjetga uzatiladi. Masalan, <span class="inline-code">TextView</span> emas, balki <span class="inline-code">EditText</span> komponentiga. Foydalanuvchi komponenti fokus olishi uchun uning <strong>focusable</strong> xususiyatiga <em>true</em> qiymati o'rnatilishi kerak.
+      </div>
+
+      <p>Mashhur tugma kodlari:</p>
+      <ul class="info-list">
+        <li><strong>KeyEvent.KEYCODE_DPAD_LEFT</strong> — telefon joystikidagi "chapga" tugmasi</li>
+        <li><strong>KeyEvent.KEYCODE_MENU</strong> — "Menu" tugmasi</li>
+        <li><strong>KeyEvent.KEYCODE_BACK</strong> — "Orqaga" tugmasi</li>
+      </ul>
+    </div>
+
+    <!-- 4.4 -->
+    <div class="section" id="s44">
+      <div class="section-header">
+        <span class="section-num blue">4.4</span>
+        <h2>Vidjet Ierarxiyasi Bo'yicha Hodisalarni Boshqarish Qoidalari</h2>
+      </div>
+      <p>
+        Har qanday vidjet o'zi mas'ul bo'lgan sohadagi boshqa vidjetlarni o'z ichiga olishi mumkin. Qo'shilish ierarxiyasi to'g'ridan-to'g'ri dastur kodida yoki foydalanuvchi interfeysini tavsiflovchi XML faylida elementlarni joylashtirish orqali tuzilishi mumkin.
+      </p>
+
+      <div class="rules-grid">
+        <div class="rule-card">
+          <div class="rule-num">01</div>
+          <div class="rule-body">Birinchi navbatda, hodisa sodir bo'lgan soha uchun mas'ul bo'lgan <strong>eng ichkarida joylashtirilgan vidjetga</strong> o'tkaziladi.</div>
+        </div>
+        <div class="rule-card">
+          <div class="rule-num">02</div>
+          <div class="rule-body">Agar vidjet sodir bo'lgan hodisa uchun o'zining ishlov beruvchisini aniqlamasa, u qayta ishlash uchun <strong>avlod vidjetga uzatiladi</strong>.</div>
+        </div>
+        <div class="rule-card">
+          <div class="rule-num">03</div>
+          <div class="rule-body">Agar hodisa ishlov beruvchisi <span class="inline-code">true</span> deb qaytarsa, vidjet hodisani boshqargan deb hisoblanadi va <strong>boshqa qayta ishlash talab etilmaydi</strong>.</div>
+        </div>
+        <div class="rule-card">
+          <div class="rule-num">04</div>
+          <div class="rule-body">Agar ishlov beruvchi <span class="inline-code">false</span> qaytarsa, vidjet hodisani boshqargan, lekin <strong>avlod vidjeti tomonidan davom ettirilishi ham talab qilinadi</strong>.</div>
+        </div>
+      </div>
+         <div class="callout tip">
+        <div class="callout-title">💡 Xulosa</div>
+        Bu qoidalar juda moslashuvchan bo'lib, ichki vidjetlarda hodisalarni qayta ishlash usulini qayta aniqlashda va turli ierarxiya vidjetlarining zanjirli ishlov beruvchilariga imkon beradi.
+      </div>
+    </div>
+
+    <!-- 4.5 -->
+    <div class="section" id="s45">
+      <div class="section-header">
+        <span class="section-num">4.5</span>
+        <h2>Vidjetlarda Chizish</h2>
+      </div>
+      <p>
+        Ko'pgina hollarda, shaxsiy vidjetlarni yaratishning sababi vidjet mazmunini ko'rsatishning o'ziga xos usulini aniqlashdir. Misollar: barcha turdagi o'yin ilovalari, diagrammalar, tasvirlarni qayta ishlash uchun maydonlarni o'z ichiga olgan vidjetlar.
+      </p>
+      <p>
+        Vidjet mazmunini ko'rsatishning o'ziga xos usulini aniqlash uchun <span class="inline-code">onDraw()</span> usulini qayta aniqlash kerak:
+      </p>
+
+      <pre><span class="code-label">Java</span><span class="k">protected void</span> <span class="f">onDraw</span>(<span class="t">Canvas</span> canvas);</pre>
+
+      <p>
+        Ushbu usulga o'tkazilgan <span class="inline-code">canvas</span> parametri grafik kontekstni inkapsulyatsiya qiluvchi ob'yekt bo'lib, grafik chizmalarni chizish va koordinatalar tizimini boshqarish usullarini ta'minlaydi. Chizma parametrlari <span class="inline-code">Paint</span> sinfi ob'yektlari tomonidan o'rnatiladi.
+      </p>
+
+      <p>Quyida soat raqamlarini ko'rsatadigan <span class="inline-code">ClockView</span> vidjetiga misol keltiramiz:</p>
+
+      <pre><span class="code-label">Java</span><span class="k">public class</span> <span class="t">ClockView</span> <span class="k">extends</span> <span class="t">View</span> {
+
+    <span class="k">public</span> <span class="f">ClockView</span>(<span class="t">Context</span> context, <span class="t">AttributeSet</span> attrs) {
+        <span class="k">super</span>(context, attrs);
+    }
+
+    <span class="n">@Override</span>
+    <span class="k">protected void</span> <span class="f">onDraw</span>(<span class="t">Canvas</span> canvas) {
+        <span class="k">int</span> size = <span class="t">Math</span>.<span class="f">min</span>(<span class="f">getWidth</span>(), <span class="f">getHeight</span>()) / <span class="n">2</span>;
+        canvas.<span class="f">translate</span>(<span class="f">getWidth</span>() / <span class="n">2</span>, <span class="f">getHeight</span>() / <span class="n">2</span>);
+        <span class="t">Paint</span> paint = <span class="k">new</span> <span class="t">Paint</span>();
+        paint.<span class="f">setAntiAlias</span>(<span class="k">true</span>);
+        <span class="f">drawClockFace</span>(canvas, size, paint);
+        <span class="f">drawScale</span>(canvas, size, paint);
+        <span class="f">drawNumbers</span>(canvas, size, paint);
+        <span class="f">drawHands</span>(canvas, size, paint);
+    }
+
+    <span class="k">private void</span> <span class="f">drawClockFace</span>(<span class="t">Canvas</span> canvas, <span class="k">int</span> size, <span class="t">Paint</span> paint) {
+        paint.<span class="f">setStyle</span>(<span class="t">Paint.Style</span>.FILL);
+        paint.<span class="f">setColor</span>(<span class="t">Color</span>.DKGRAY);
+        paint.<span class="f">setStrokeWidth</span>(<span class="n">4</span>);
+        canvas.<span class="f">drawCircle</span>(<span class="n">0</span>, <span class="n">0</span>, size, paint);
+    }
+
+    <span class="k">private void</span> <span class="f">drawScale</span>(<span class="t">Canvas</span> canvas, <span class="k">int</span> size, <span class="t">Paint</span> paint) {
+        paint.<span class="f">setStyle</span>(<span class="t">Paint.Style</span>.STROKE);
+        paint.<span class="f">setColor</span>(<span class="t">Color</span>.YELLOW);
+        paint.<span class="f">setStrokeWidth</span>(<span class="n">3</span>);
+        <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; <span class="n">12</span>; i++) {
+            canvas.<span class="f">drawLine</span>(size - <span class="n">20</span>, <span class="n">0</span>, size, <span class="n">0</span>, paint);
+            canvas.<span class="f">rotate</span>(<span class="n">30</span>);
+        }
+    }
+
+    <span class="k">private void</span> <span class="f">drawNumbers</span>(<span class="t">Canvas</span> canvas, <span class="k">int</span> size, <span class="t">Paint</span> paint) {
+        paint.<span class="f">setTextSize</span>(<span class="n">28</span>);
+        paint.<span class="f">setTextAlign</span>(<span class="t">Paint.Align</span>.CENTER);
+        canvas.<span class="f">drawText</span>(<span class="s">"12"</span>, <span class="n">0</span>, -size + <span class="n">60</span>, paint);
+        canvas.<span class="f">drawText</span>(<span class="s">"6"</span>, <span class="n">0</span>, size - <span class="n">60</span> + <span class="f">textSize</span>(<span class="s">"6"</span>, paint).y, paint);
+        paint.<span class="f">setTextAlign</span>(<span class="t">Paint.Align</span>.RIGHT);
+        canvas.<span class="f">drawText</span>(<span class="s">"3"</span>, size - <span class="n">40</span>, <span class="f">textSize</span>(<span class="s">"3"</span>, paint).y / <span class="n">2</span>, paint);
+        paint.<span class="f">setTextAlign</span>(<span class="t">Paint.Align</span>.LEFT);
+        canvas.<span class="f">drawText</span>(<span class="s">"9"</span>, -size + <span class="n">40</span>, <span class="f">textSize</span>(<span class="s">"9"</span>, paint).y / <span class="n">2</span>, paint);
+    }
+
+    <span class="k">private void</span> <span class="f">drawHands</span>(<span class="t">Canvas</span> canvas, <span class="k">int</span> size, <span class="t">Paint</span> paint) {
+        canvas.<span class="f">rotate</span>(-<span class="n">90</span>);
+        canvas.<span class="f">save</span>();
+        canvas.<span class="f">rotate</span>(<span class="n">1.9f</span> * <span class="n">360</span> / <span class="n">12</span>);
+        <span class="f">drawArrow</span>(canvas, size / <span class="n">3</span>, paint);
+        canvas.<span class="f">restore</span>();
+        canvas.<span class="f">rotate</span>(<span class="n">1.9f</span> * <span class="n">360</span>);
+        <span class="f">drawArrow</span>(canvas, size * <span class="n">5</span> / <span class="n">8</span>, paint);
+    }
+
+    <span class="k">private void</span> <span class="f">drawArrow</span>(<span class="t">Canvas</span> canvas, <span class="k">int</span> length, <span class="t">Paint</span> paint) {
+        <span class="t">Path</span> path = <span class="k">new</span> <span class="t">Path</span>();
+        path.<span class="f">moveTo</span>(<span class="n">0</span>, <span class="n">0</span>);
+        path.<span class="f">rLineTo</span>(length, <span class="n">0</span>);
+        path.<span class="f">rLineTo</span>(<span class="n">0</span>, <span class="n">10</span>);
+        path.<span class="f">rLineTo</span>(<span class="n">20</span>, -<span class="n">10</span>);
+        path.<span class="f">rLineTo</span>(-<span class="n">20</span>, -<span class="n">10</span>);
+        path.<span class="f">rLineTo</span>(<span class="n">0</span>, <span class="n">10</span>);
+        paint.<span class="f">setStyle</span>(<span class="t">Paint.Style</span>.FILL_AND_STROKE);
+        paint.<span class="f">setStrokeWidth</span>(<span class="n">2</span>);
+        paint.<span class="f">setColor</span>(<span class="t">Color</span>.RED);
+        canvas.<span class="f">drawPath</span>(path, paint);
+    }
+
+    <span class="k">private static</span> <span class="t">Point</span> <span class="f">textSize</span>(<span class="t">String</span> text, <span class="t">Paint</span> paint) {
+   <span class="t">Rect</span> bounds = <span class="k">new</span> <span class="t">Rect</span>();
+        paint.<span class="f">getTextBounds</span>(text, <span class="n">0</span>, text.<span class="f">length</span>(), bounds);
+        <span class="k">return new</span> <span class="t">Point</span>(bounds.<span class="f">width</span>(), bounds.<span class="f">height</span>());
+    }
+
+} <span class="c">// class ClockView</span></pre>
+
+      <p>Layout XML fayli (<span class="inline-code">res/layout/main.xml</span>):</p>
+      <pre><span class="code-label">XML</span><span class="k">&lt;?xml</span> version=<span class="s">"1.0"</span> encoding=<span class="s">"utf-8"</span><span class="k">?&gt;</span>
+<span class="k">&lt;view</span>
+    android:layout_width=<span class="s">"wrap_content"</span>
+    android:layout_height=<span class="s">"wrap_content"</span>
+    class=<span class="s">"ru.ac.uniyar.clockviewdemo.ClockView"</span>
+    xmlns:android=<span class="s">"http://schemas.android.com/apk/res/android"</span> <span class="k">/&gt;</span></pre>
+    </div>
+
+    <!-- 4.6 -->
+    <div class="section" id="s46">
+      <div class="section-header">
+        <span class="section-num red">4.6</span>
+        <h2>O'z-o'zini Tekshirish uchun Savollar va Mashqlar</h2>
+      </div>
+      <div class="questions">
+        <div class="q-header">
+          <div class="q-icon">❓</div>
+          <div class="q-title">Nazorat savollari</div>
+        </div>
+        <ol class="q-list">
+          <li><span class="inline-code">View</span> sinfining maqsadi nima? Ushbu sinfning sinfostilarini qachon yaratish kerak?</li>
+          <li>Foydalanuvchi tomonidan qurilmaga teginish hodisalarini boshqarish uchun nima qilish kerakligini tasvirlab bering.</li>
+          <li>Android qurilmasi klaviaturasidan hodisalarni boshqarish uchun nima qilish kerakligini tasvirlab bering.</li>
+          <li>Vidjetlar ierarxiyasi bo'yicha hodisalarni boshqarish qoidasini aytib bering. Ushbu qoidaning maqsadi nima?</li>
+          <li>Ixtiyoriy vidjetlarda chizish imkonini beruvchi asosiy sinflarni ayting. Ushbu sinflarning imkoniyatlarini yoritib bering.</li>
+          <li>4.5-bo'limda tasvirlangan dastur loyihasini yarating. Ilovani kompilyatsiya qiling va uni emulyatorda yoki haqiqiy qurilmada ishga tushiring.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- 4.7 -->
+    <div class="section" id="s47">
+      <div class="section-header">
+        <span class="section-num">4.7</span>
+        <h2>Mustaqil Ta'lim uchun Mavzular</h2>
+      </div>
+      <div class="topics-grid">
+        <div class="topic-card">
+          <span class="topic-icon">📖</span>
+          <span>View sinfi va uning hossalari</span>
+        </div>
+        <div class="topic-card">
+          <span class="topic-icon">👆</span>
+          <span>Ekranga teginish hodisalari</span>
+        </div>
+        <div class="topic-card">
+          <span class="topic-icon">⌨️</span>
+          <span>Klaviatura hodisalari</span>
+        </div>
+        <div class="topic-card">
+          <span class="topic-icon">🧩</span>
+          <span>Vidjetlar va ularning turlari</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4.8 -->
+    <div class="section" id="s48">
+      <div class="section-header">
+        <span class="section-num blue">4.8</span>
+        <h2>Testlar</h2>
+      </div>
+
+      <div class="test-block">
+        <div class="test-q">
+          <span class="test-qnum">T–1</span>
+          Mobil ilovani yaratish, kompilyatsiya qilish va yaratish uchun zarur vositalarni o'z ichiga olgan dasturlash to'plami qanday ataladi?
+        </div>
+        <ul class="test-options" onclick="handleTest(event, 'a')">
+          <li data-val="a"><span class="opt-letter">a</span> Android SDK</li>
+          <li data-val="b"><span class="opt-letter">b</span> JDK</li>
+          <li data-val="c"><span class="opt-letter">c</span> Android NDK</li>
+        </ul>
+      </div>
+ <div class="test-block">
+        <div class="test-q">
+          <span class="test-qnum">T–2</span>
+          Eclipse va IDEA nima?
+        </div>
+        <ul class="test-options" onclick="handleTest(event, 'a')">
+          <li data-val="a"><span class="opt-letter">a</span> IDE (integratsiyalashgan ilovalar ishlab chiqarish muhiti)</li>
+          <li data-val="b"><span class="opt-letter">b</span> API (amaliy dasturlash interfeysi)</li>
+          <li data-val="c"><span class="opt-letter">c</span> SDK (ilovalar ishlab chiqarish vositalari to'plami)</li>
+        </ul>
+      </div>
+
+      <div class="test-block">
+        <div class="test-q">
+          <span class="test-qnum">T–3</span>
+          Android amaliyot tizimi uchun ilovalar yaratishdagi muammolarga quyidagilardan qaysi birini keltirish mumkin?
+        </div>
+        <ul class="test-options" onclick="handleTest(event, 'a')">
+          <li data-val="a"><span class="opt-letter">a</span> Qurilmalar turning ko'pligi va ilovalarni ularning har birida sinab bo'lmaslik</li>
+          <li data-val="b"><span class="opt-letter">b</span> Ilovalar yaratish uchun samarali vositalar yo'qligi</li>
+          <li data-val="c"><span class="opt-letter">c</span> Tizim yadrosini ishlaydigan ilovalardan ishonchsiz izolyatsiya qilish</li>
+        </ul>
+      </div>
+
+      <div class="test-block">
+        <div class="test-q">
+          <span class="test-qnum">T–4</span>
+          GUI ga ega bo'lmagan va fon rejimida ishlaydigan ilovalar – bu …
+        </div>
+        <ul class="test-options" onclick="handleTest(event, 'a')">
+          <li data-val="a"><span class="opt-letter">a</span> Services</li>
+          <li data-val="b"><span class="opt-letter">b</span> Intents</li>
+          <li data-val="c"><span class="opt-letter">c</span> Activities</li>
+        </ul>
+      </div>
+
+      <div class="test-block">
+        <div class="test-q">
+          <span class="test-qnum">T–5</span>
+          Emulyatorlarning afzalligi nimada?
+        </div>
+        <ul class="test-options" onclick="handleTest(event, 'a')">
+          <li data-val="a"><span class="opt-letter">a</span> Arzonligi</li>
+          <li data-val="b"><span class="opt-letter">b</span> Sekin ishga tushishi</li>
+          <li data-val="c"><span class="opt-letter">c</span> Qo'shimcha tizim resurslariga bo'lgan ehtiyoj mavjudligi</li>
+        </ul>
+      </div>
+
+      <div class="test-block">
+        <div class="test-q">
+          <span class="test-qnum">T–6</span>
+          Androidda ilova ishlab chiqish vositasi bo'lmagan atamani toping.
+        </div>
+        <ul class="test-options" onclick="handleTest(event, 'c')">
+          <li data-val="a"><span class="opt-letter">a</span> ProGuard</li>
+          <li data-val="b"><span class="opt-letter">b</span> SDK Manager</li>
+          <li data-val="c"><span class="opt-letter">c</span> Device Monitor</li>
+        </ul>
+      </div>
+
+    </div><!-- /section 4.8 -->
+
+    <!-- FOOTER -->
+    <div class="content-footer">
+      <div class="footer-nav">
+        <a href="#">← 3-Mavzu: MVC arxitekturasi</a>
+      </div>
+      <div class="footer-nav">
+        <a href="#" class="next">5-Mavzu: Resurslar bilan ishlash →</a>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</main>
+
+<script>
+function handleTest(e, correctVal) {
+  const li = e.target.closest('li');
+  if (!li) return;
+  const ul = li.closest('ul');
+  if (ul.dataset.answered) return;
+  ul.dataset.answered = '1';
+
+  const chosen = li.dataset.val;
+  ul.querySelectorAll('li').forEach(item => {
+    if (item.dataset.val === correctVal) {
+      item.classList.add('correct');
+    } else if (item.dataset.val === chosen && chosen !== correctVal) {
+      item.classList.add('wrong');
+    }
+  });
+}
+
+// Active nav on scroll
+const sections = document.querySelectorAll('.section');
+const navLinks = document.querySelectorAll('.nav-list a');
+        const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(link => link.classList.remove('active'));
+      const id = entry.target.id;
+      const active = document.querySelector(.nav-list a[href="#${id}"]);
+      if (active) active.classList.add('active');
+    }
+  });
+}, { threshold: 0.4 });
+
+sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5-Mavzu: Resurslar bilan Ishlash</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1c2128;
+    --border: #30363d;
+    --accent: #00d9a3;
+    --accent2: #4facff;
+    --accent3: #ff6b6b;
+    --accent4: #f0883e;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --code-bg: #0a0f15;
+    --heading-font: 'Sora', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--heading-font);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    position: fixed;
+    left: 0; top: 0;
+    width: 260px; height: 100vh;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sidebar-header {
+    padding: 24px 20px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .course-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--accent4);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .sidebar-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  .nav-list { list-style: none; padding: 12px 0; flex: 1; }
+
+  .nav-list li a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 20px;
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: all 0.2s;
+    border-left: 3px solid transparent;
+  }
+
+  .nav-list li a:hover,
+  .nav-list li a.active {
+    color: var(--accent4);
+    background: rgba(240,136,62,0.07);
+    border-left-color: var(--accent4);
+  }
+
+  .nav-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent4);
+    min-width: 28px;
+    background: rgba(240,136,62,0.12);
+    padding: 2px 5px;
+    border-radius: 4px;
+    text-align: center;
+  }
+
+  /* ── MAIN ── */
+  .main { margin-left: 260px; min-height: 100vh; }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #0d1117 0%, #1a1f2e 50%, #0d1117 100%);
+    padding: 64px 60px 48px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, rgba(240,136,62,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 200px;
+    width: 280px; height: 280px;
+    background: radial-gradient(circle, rgba(79,172,255,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .mavzu-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(240,136,62,0.1);
+    border: 1px solid rgba(240,136,62,0.3);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent4);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-size: 38px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 14px;
+  }
+
+  .hero h1 span { color: var(--accent4); }
+
+  .hero-desc {
+    font-size: 16px;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin-bottom: 32px;
+  }
+
+  .hero-stats { display: flex; gap: 28px; flex-wrap: wrap; }
+
+  .stat { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-muted); }
+
+  .stat-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent4); }
+  .stat-dot.blue { background: var(--accent2); }
+  .stat-dot.green { background: var(--accent); }/* ── CONTENT ── */
+  .content { padding: 48px 60px 80px; max-width: 860px; }
+
+  /* ── SECTION ── */
+  .section {
+    margin-bottom: 60px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.5s ease forwards;
+  }
+
+  .section:nth-child(1) { animation-delay: 0.1s; }
+  .section:nth-child(2) { animation-delay: 0.2s; }
+  .section:nth-child(3) { animation-delay: 0.3s; }
+  .section:nth-child(4) { animation-delay: 0.4s; }
+  .section:nth-child(5) { animation-delay: 0.5s; }
+  .section:nth-child(6) { animation-delay: 0.6s; }
+  .section:nth-child(7) { animation-delay: 0.7s; }
+  .section:nth-child(8) { animation-delay: 0.8s; }
+  .section:nth-child(9) { animation-delay: 0.9s; }
+
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+
+  .section-num {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--bg);
+    background: var(--accent4);
+    padding: 4px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  .section-num.blue { background: var(--accent2); }
+  .section-num.green { background: var(--accent); }
+  .section-num.red { background: var(--accent3); }
+
+  .section h2 { font-size: 22px; font-weight: 700; color: var(--text); }
+
+  .section p { color: var(--text-muted); margin-bottom: 16px; font-size: 15px; }
+
+  /* ── CODE ── */
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent4);
+    border-radius: 8px;
+    padding: 20px 22px;
+    overflow-x: auto;
+    margin: 20px 0;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.7;
+    position: relative;
+  }
+
+  pre.xml { border-left-color: var(--accent2); }
+  pre.java { border-left-color: var(--accent); }
+
+  .code-label {
+    position: absolute;
+    top: 10px; right: 14px;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--accent4);
+    background: rgba(240,136,62,0.1);
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  .code-label.xml { color: var(--accent2); background: rgba(79,172,255,0.1); }
+  .code-label.java { color: var(--accent); background: rgba(0,217,163,0.1); }
+
+  .k { color: #ff7b72; }
+  .t { color: #79c0ff; }
+  .f { color: #d2a8ff; }
+  .s { color: #a5d6ff; }
+  .c { color: #8b949e; font-style: italic; }
+  .n { color: var(--accent4); }
+  .at { color: #f0883e; }
+  .tag { color: #7ee787; }
+  .attr { color: #79c0ff; }
+  .val { color: #a5d6ff; }
+
+  /* ── INLINE CODE ── */
+  .inline-code {
+    font-family: var(--mono);
+    font-size: 13px;
+    background: rgba(240,136,62,0.1);
+    color: var(--accent4);
+    padding: 2px 7px;
+    border-radius: 4px;
+    border: 1px solid rgba(240,136,62,0.2);
+  }
+
+  /* ── BULLET LIST ── */
+  .info-list { list-style: none; margin: 16px 0 20px; }
+
+  .info-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 16px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: var(--text-muted);
+    transition: border-color 0.2s;
+  }
+
+  .info-list li:hover {
+    border-color: rgba(240,136,62,0.3);
+    color: var(--text);
+  }
+
+  .info-list li::before {
+    content: '›';
+    color: var(--accent4);
+    font-size: 18px;
+    line-height: 1.3;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .info-list li strong {
+    color: var(--accent4);
+    font-family: var(--mono);
+    font-size: 13px;
+  }
+
+  /* ── CALLOUT ── */
+  .callout {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent2);
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin: 20px 0;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  .callout.tip { border-left-color: var(--accent); }
+  .callout.warn { border-left-color: var(--accent4); }
+  .callout-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 8px;
+  }
+
+  .callout.tip .callout-title { color: var(--accent); }
+  .callout.warn .callout-title { color: var(--accent4); }
+
+  /* ── RESOURCE TYPE CARDS ── */
+  .res-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 20px 0;
+  }
+
+  .res-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    transition: all 0.25s;
+  }
+
+  .res-card:hover {
+    border-color: rgba(240,136,62,0.35);
+    background: #1e2530;
+  }
+
+  .res-card-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .res-icon { font-size: 22px; }
+
+  .res-name {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent4);
+  }
+
+  .res-desc { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+  /* ── CONFIG TABLE ── */
+  .config-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 14px;
+  }
+
+  .config-table th {
+    background: var(--surface2);
+    padding: 10px 16px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent4);
+    border-bottom: 2px solid var(--border);
+  }
+
+  .config-table td {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-muted);
+    vertical-align: top;
+  }
+
+  .config-table tr:hover td { background: rgba(240,136,62,0.04); color: var(--text); }
+
+  .config-table td:first-child {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent2);
+    white-space: nowrap;
+  }
+
+  /* ── GOAL CARDS ── */
+  .goal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 20px 0;
+  }
+
+  .goal-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    position: relative;
+    transition: all 0.25s;
+  }
+
+  .goal-card:hover { border-color: rgba(240,136,62,0.35); }
+
+  .goal-num {
+    font-family: var(--mono);
+    font-size: 36px;
+    font-weight: 800;
+    color: rgba(240,136,62,0.15);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .goal-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .goal-desc { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+  /* ── QUESTIONS ── */
+  .questions {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 30px;
+    margin-top: 8px;
+  }
+
+  .q-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .q-icon {
+    width: 36px; height: 36px;
+    background: rgba(240,136,62,0.1);
+    border: 1px solid rgba(240,136,62,0.3);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+
+  .q-title { font-size: 15px; font-weight: 700; }
+
+  .q-list { list-style: none; counter-reset: q; }
+
+  .q-list li {
+    counter-increment: q;
+    padding: 10px 0 10px 36px;
+    position: relative;
+    font-size: 14px;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .q-list li:last-child { border-bottom: none; }
+
+  .q-list li::before {
+    content: counter(q);
+    position: absolute;
+    left: 0;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--bg);
+    background: var(--accent4);
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    top: 12px;
+  }
+
+  /* ── TOPICS ── */
+  .topics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .topic-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--text-muted);
+    transition: all 0.2s;
+  }
+
+  .topic-card:hover { border-color: rgba(240,136,62,0.3); color: var(--text); }
+  .topic-icon { font-size: 22px; flex-shrink: 0; }
+
+  /* ── TESTS ── */
+  .test-block {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+
+  .test-q {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 14px;
+    display: flex;
+    gap: 10px;
+  }
+
+  .test-qnum {
+    font-family: var(--mono);
+    font-size: 12px;
+    background: rgba(240,136,62,0.15);
+    color: var(--accent4);
+    padding: 3px 9px;
+    border-radius: 5px;
+    white-space: nowrap;
+    height: fit-content;
+    margin-top: 1px;
+    flex-shrink: 0;
+  }
+
+  .test-options {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .test-options li {
+    padding: 10px 14px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-size: 13px;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .test-options li:hover { border-color: rgba(240,136,62,0.4); color: var(--text); }
+
+  .test-options li.correct {
+    border-color: var(--accent);
+    background: rgba(0,217,163,0.07);
+    color: var(--accent);
+  }
+
+  .test-options li.wrong {
+    border-color: var(--accent3);
+    background: rgba(255,107,107,0.07);
+    color: var(--accent3);
+  }
+
+  .opt-letter {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--bg);
+    background: var(--text-muted);
+    width: 20px; height: 20px;
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s;
+  }
+
+  .correct .opt-letter { background: var(--accent); }
+  .wrong .opt-letter { background: var(--accent3); }
+
+  /* ── FOOTER ── */
+  .content-footer {
+    margin-top: 60px;
+    padding: 28px 30px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    transition: all 0.2s;
+  }
+
+  .footer-nav a:hover { border-color: var(--accent4); color: var(--accent4); }
+
+  .footer-nav a.next {
+    background: var(--accent4);
+    border-color: var(--accent4);
+    color: var(--bg);
+  }
+
+  .footer-nav a.next:hover { background: #ff9d56; }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border), transparent);
+    margin: 16px 0;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .sidebar { width: 220px; }
+    .main { margin-left: 220px; }
+    .hero { padding: 40px 30px 32px; }
+    .content { padding: 36px 30px 60px; }
+    .hero h1 { font-size: 28px; }
+    .res-grid, .goal-grid, .topics-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 680px) {
+    .sidebar { display: none; }
+    .main { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+  <!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="course-label">Mobil Ilovalar</div>
+    <div class="sidebar-title">5-Mavzu: Resurslar bilan Ishlash</div>
+  </div>
+  <ul class="nav-list">
+    <li><a href="#s51"><span class="nav-num">5.1</span> Resurslar tushunchasi</a></li>
+    <li><a href="#s52"><span class="nav-num">5.2</span> Resurslar tasnifi</a></li>
+    <li><a href="#s53"><span class="nav-num">5.3</span> Resurslardan foydalanish</a></li>
+    <li><a href="#s54"><span class="nav-num">5.4</span> Konfiguratsiyaga bog'liq</a></li>
+    <li><a href="#s55"><span class="nav-num">5.5</span> Menyu shakllantirish</a></li>
+    <li><a href="#s56"><span class="nav-num">5.6</span> Amallarni boshqarish</a></li>
+    <li><a href="#s57"><span class="nav-num">5.7</span> Savollar va mashqlar</a></li>
+    <li><a href="#s58"><span class="nav-num">5.8</span> Mustaqil ta'lim</a></li>
+    <li><a href="#s59"><span class="nav-num">5.9</span> Testlar</a></li>
+  </ul>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="mavzu-badge">📦 5-Mavzu</div>
+    <h1>Resurslar bilan<br><span>Ishlash</span></h1>
+    <p class="hero-desc">Android ilovalarida statik ma'lumotlarni koddan ajratish, konfiguratsiyaga bog'liq resurslar va menyu shakllantirish usullari.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-dot"></span> 6 ta bo'lim</div>
+      <div class="stat"><span class="stat-dot blue"></span> XML va Java misollar</div>
+      <div class="stat"><span class="stat-dot green"></span> 5 ta test savoli</div>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- 5.1 -->
+    <div class="section" id="s51">
+      <div class="section-header">
+        <span class="section-num">5.1</span>
+        <h2>Resurs(manba)lar Tushunchasi va Ularning Maqsadi</h2>
+      </div>
+      <p>
+        Androiddagi <strong>resurslar</strong> — bu dasturning bir qismi bo'lgan statik ma'lumotlardir (masalan, matn, tasvirlar, foydalanuvchi interfeysi tavsifi kabi). Resurslar ishlab chiquvchi tomonidan loyiha ichiga fayllar ko'rinishida joylashtiriladi va yig'ish jarayonida avtomatik ravishda dasturning <span class="inline-code">apk</span> paketiga o'tkaziladi.
+      </p>
+
+      <p>Resurslardan foydalanish ikkita asosiy maqsadni ko'zlaydi:</p>
+
+      <div class="goal-grid">
+        <div class="goal-card">
+          <div class="goal-num">01</div>
+          <div class="goal-title">Ma'lumotlarni koddan ajratish</div>
+          <div class="goal-desc">Resurslardan foydalanganda ma'lumotlar koddan alohida deklarativ shaklda saqlanadi. Ularni o'zgartirish oson bo'lib, dizaynerlari yoki tarjimonlar ham o'zgartirish kirita oladi. Resurslarni o'zgartirish ilovani qayta kompilyatsiya qilishni talab qilmaydi.</div>
+        </div>
+        <div class="goal-card">
+          <div class="goal-num">02</div>
+          <div class="goal-title">Konfiguratsiyaga qarab o'zgaruvchanlik</div>
+          <div class="goal-desc">Resurslar turli xil ekran yo'nalishi va tili uchun qo'shimcha xarajatlarsiz qo'llab-quvvatlash imkonini beradi. Joriy tizim konfiguratsiyasiga mos keladigan resurslar avtomatik ravishda yuklanadi.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5.2 -->
+    <div class="section" id="s52">
+      <div class="section-header">
+        <span class="section-num blue">5.2</span>
+        <h2>Resurslar Tasnifi</h2>
+      </div>
+      <p>Android resurslarning quyidagi asosiy turlarini ajratib ko'rsatiladi:</p>
+
+      <div class="res-grid">
+        <div class="res-card">
+          <div class="res-card-top">
+            <span class="res-icon">🖼️</span>
+            <span class="res-name">Layout</span>
+          </div>
+          <div class="res-desc">Foydalanuvchi interfeysi elementlarining joylashuvini tavsiflovchi XML formatidagi fayllar. <span class="inline-code">res/layout/</span> katalogida joylashadi.</div>
+          </div>
+        <div class="res-card">
+          <div class="res-card-top">
+            <span class="res-icon">📋</span>
+            <span class="res-name">Menu</span>
+          </div>
+          <div class="res-desc">Menyu yoki harakatlar paneli elementlarining tarkibini tavsiflovchi XML formatidagi fayllar. <span class="inline-code">res/menu/</span> katalogida joylashadi.</div>
+        </div>
+        <div class="res-card">
+          <div class="res-card-top">
+            <span class="res-icon">🎨</span>
+            <span class="res-name">Drawable</span>
+          </div>
+          <div class="res-desc">Dastur tomonidan ishlatiladigan tasvir fayllari. Foydalanuvchi interfeysidagi grafik fayllar ham shu toifaga kiradi. <span class="inline-code">res/drawable/</span> katalogida.</div>
+        </div>
+        <div class="res-card">
+          <div class="res-card-top">
+            <span class="res-icon">📝</span>
+            <span class="res-name">Values</span>
+          </div>
+          <div class="res-desc">XML matn formatida taqdim etilgan ilova ma'lumotlari. <span class="inline-code">strings.xml</span> fayli barcha matn satrlarini o'z ichiga oladi. <span class="inline-code">res/values/</span> katalogida.</div>
+        </div>
+        <div class="res-card">
+          <div class="res-card-top">
+            <span class="res-icon">📦</span>
+            <span class="res-name">Raw</span>
+          </div>
+          <div class="res-desc">Ixtiyoriy ma'lumotlar, odatda ikkilik ko'rinishdagi fayllar. <span class="inline-code">res/raw/</span> katalogida joylashadi.</div>
+        </div>
+      </div>
+
+      <p>Values resurs faylining namunasi (<span class="inline-code">strings.xml</span>):</p>
+      <pre class="xml"><span class="code-label xml">XML</span><span class="tag">&lt;?xml</span> version=<span class="val">"1.0"</span> encoding=<span class="val">"utf-8"</span><span class="tag">?&gt;</span>
+<span class="tag">&lt;resources&gt;</span>
+    <span class="tag">&lt;string</span> <span class="attr">name</span>=<span class="val">"app_name"</span><span class="tag">&gt;</span>Alarm clock<span class="tag">&lt;/string&gt;</span>
+    <span class="tag">&lt;string</span> <span class="attr">name</span>=<span class="val">"hours_label"</span><span class="tag">&gt;</span>Hours<span class="tag">&lt;/string&gt;</span>
+    <span class="tag">&lt;string</span> <span class="attr">name</span>=<span class="val">"minutes_label"</span><span class="tag">&gt;</span>Minutes<span class="tag">&lt;/string&gt;</span>
+<span class="tag">&lt;/resources&gt;</span></pre>
+    </div>
+
+    <!-- 5.3 -->
+    <div class="section" id="s53">
+      <div class="section-header">
+        <span class="section-num green">5.3</span>
+        <h2>Ilova Ichidagi Resurslardan Foydalanish</h2>
+      </div>
+      <p>
+        Loyihani yig'ish jarayonida barcha loyiha resurslarining identifikatorlarini o'z ichiga olgan maxsus <span class="inline-code">R.java</span> fayli yaratiladi. Ularning barchasi <span class="inline-code">R</span> sinfining sinfostilaridagi statik konstantalar sifatida aniqlanadi:
+      </p>
+
+      <ul class="info-list">
+        <li><strong>R.layout</strong> — <span class="inline-code">res/layout</span> katalogidagi foydalanuvchi interfeysi maketlari</li>
+        <li><strong>R.menu</strong> — <span class="inline-code">res/menu</span> katalogidagi menyu yoki harakatlar paneli resurslari</li>
+        <li><strong>R.id</strong> — <span class="inline-code">android:id</span> atributi yordamida belgilangan UI komponentlari identifikatorlari</li>
+        <li><strong>R.drawable</strong> — <span class="inline-code">res/drawable</span> katalogidagi tasvir resurslari</li>
+        <li><strong>R.string, R.integer, R.boolean, R.color, R.array</strong> — ma'lumotlar turi bo'yicha guruhlangan resurslar</li>
+        <li><strong>R.raw</strong> — <span class="inline-code">res/raw</span> katalogidagi boshqa resurslar</li>
+      </ul>
+      <p>Foydalanuvchi interfeysini <span class="inline-code">res/layout/main.xml</span> faylidan yuklash:</p>
+      <pre class="java"><span class="code-label java">Java</span><span class="f">setContentView</span>(<span class="t">R</span>.layout.main);</pre>
+
+      <p>Matn resursini o'qib, qalqib chiquvchi xabar ko'rinishida ko'rsatish:</p>
+      <pre class="xml"><span class="code-label xml">XML</span><span class="c">&lt;!-- res/strings.xml --&gt;</span>
+<span class="tag">&lt;resources&gt;</span>
+    <span class="tag">&lt;string</span> <span class="attr">name</span>=<span class="val">"error_message"</span><span class="tag">&gt;</span>Error!<span class="tag">&lt;/string&gt;</span>
+<span class="tag">&lt;/resources&gt;</span></pre>
+
+      <pre class="java"><span class="code-label java">Java</span><span class="t">Toast</span>.<span class="f">makeText</span>(this, <span class="t">R</span>.string.error_message, <span class="t">Toast</span>.LENGTH_LONG).<span class="f">show</span>();</pre>
+
+      <p><span class="inline-code">Resources</span> sinfini to'g'ridan-to'g'ri ishlatish:</p>
+      <pre class="java"><span class="code-label java">Java</span><span class="t">Resources</span> resources = <span class="f">getResources</span>();
+
+<span class="c">// Matn resursini olish</span>
+<span class="t">String</span> text = resources.<span class="f">getText</span>(<span class="t">R</span>.string.app_name);
+
+<span class="c">// Tasvir resursini olish</span>
+<span class="t">Drawable</span> icon = resources.<span class="f">getDrawable</span>(<span class="t">R</span>.drawable.ic_launcher);</pre>
+
+      <p>Boshqa resurs tavsifidan resurslarga havola qilish:</p>
+      <pre class="xml"><span class="code-label xml">XML</span><span class="c">&lt;!-- Element identifikatorini aniqlash --&gt;</span>
+<span class="tag">&lt;TextView</span> <span class="attr">android:id</span>=<span class="val">"@+id/counterTextView"</span> <span class="tag">/&gt;</span>
+
+<span class="c">&lt;!-- Matn resursini vidjetga joylashtirish --&gt;</span>
+<span class="tag">&lt;TextView</span> <span class="attr">android:text</span>=<span class="val">"@string/counterText"</span> <span class="tag">/&gt;</span>
+
+<span class="c">&lt;!-- Manifest faylida --&gt;</span>
+<span class="tag">&lt;application</span> <span class="attr">android:label</span>=<span class="val">"@string/app_name"</span>
+             <span class="attr">android:icon</span>=<span class="val">"@drawable/ic_launcher"</span><span class="tag">&gt;</span></pre>
+    </div>
+
+    <!-- 5.4 -->
+    <div class="section" id="s54">
+      <div class="section-header">
+        <span class="section-num">5.4</span>
+        <h2>Konfiguratsiyaga Bog'liq Resurslar</h2>
+      </div>
+      <p>
+        Resurslardan foydalanishning maqsadlaridan biri — tizim konfiguratsiyasiga qarab ularning o'zgaruvchanligini qo'llab-quvvatlash. Eng muhim konfiguratsiya elementlari:
+      </p>
+
+      <ul class="info-list">
+        <li><strong>Ekran ravshanligi</strong> — sifatning yomonlashuviga yo'l qo'ymaslik uchun qurilma ekraniga mos tasvirlardan foydalanish</li>
+        <li><strong>Ekran orientatsiyasi</strong> — kitob va albom shaklida joylashuvi odatda boshqacha kompanovka talab qiladi</li>
+        <li><strong>Joriy til</strong> — ilova foydalanuvchi interfeysi tizimda o'rnatilgan tilda bo'lishi kerak</li>
+      </ul>
+
+      <p>Turli konfiguratsiyalar uchun kataloglar:</p>
+
+      <table class="config-table">
+        <thead>
+          <tr>
+            <th>Katalog</th>
+            <th>Maqsadi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>res/layout/</td><td>Kitob (portret) orientatsiyasi uchun interfeys tavsifi</td></tr>
+          <tr><td>res/layout-land/</td><td>Albom (landscape) orientatsiya uchun interfeys tavsifi</td></tr>
+          <tr><td>res/drawable/</td><td>Sukut bo'yicha tasvirlar to'plami</td></tr>
+      <tr><td>res/drawable-ldpi/</td><td>Past aniqlikdagi qurilmalar uchun tasvirlar</td></tr>
+          <tr><td>res/drawable-mdpi/</td><td>O'rta aniqlikdagi qurilmalar uchun tasvirlar</td></tr>
+          <tr><td>res/drawable-hdpi/</td><td>Yuqori aniqlikdagi qurilmalar uchun tasvirlar</td></tr>
+          <tr><td>res/values/</td><td>Standart (ingliz) til uchun dastur satrlari</td></tr>
+          <tr><td>res/values-ru/</td><td>Rus tilidagi lokalizatsiya satrlari</td></tr>
+          <tr><td>res/values-de/</td><td>Nemis tilidagi lokalizatsiya satrlari</td></tr>
+        </tbody>
+      </table>
+
+      <p>Rus tili uchun lokalizatsiya misoli (<span class="inline-code">res/values-ru/strings.xml</span>):</p>
+      <pre class="xml"><span class="code-label xml">XML</span><span class="tag">&lt;?xml</span> version=<span class="val">"1.0"</span> encoding=<span class="val">"utf-8"</span><span class="tag">?&gt;</span>
+<span class="tag">&lt;resources&gt;</span>
+    <span class="tag">&lt;string</span> <span class="attr">name</span>=<span class="val">"app_name"</span><span class="tag">&gt;</span>Будильник<span class="tag">&lt;/string&gt;</span>
+    <span class="tag">&lt;string</span> <span class="attr">name</span>=<span class="val">"hours_label"</span><span class="tag">&gt;</span>Часы<span class="tag">&lt;/string&gt;</span>
+    <span class="tag">&lt;string</span> <span class="attr">name</span>=<span class="val">"minutes_label"</span><span class="tag">&gt;</span>Минуты<span class="tag">&lt;/string&gt;</span>
+<span class="tag">&lt;/resources&gt;</span></pre>
+
+      <div class="callout tip">
+        <div class="callout-title">💡 Esda tuting</div>
+        Joriy tizim konfiguratsiyasiga mos keladigan katalogdan resurslar avtomatik ravishda yuklanadi. Agar mos keluvchi katalog topilmasa, sukut bo'yicha katalogdagi resurslar ishlatiladi.
+      </div>
+    </div>
+
+    <!-- 5.5 -->
+    <div class="section" id="s55">
+      <div class="section-header">
+        <span class="section-num blue">5.5</span>
+        <h2>Menyu va Harakatlar Panelini Shakllantirish</h2>
+      </div>
+      <p>
+        Android 3 dan boshlab yangi yondashuv qo'llaniladi: menyu bandlari ilovaning sarlavha satrining o'ng burchagida joylashgan <strong>harakatlar paneli (action bar)</strong> ko'rinishida namoyon bo'ladi.
+      </p>
+
+      <p>Menyu resurs faylida (<span class="inline-code">res/menu/main.xml</span>) tavsiflangan bo'lishi kerak:</p>
+      <pre class="xml"><span class="code-label xml">XML</span><span class="tag">&lt;?xml</span> version=<span class="val">"1.0"</span> encoding=<span class="val">"utf-8"</span><span class="tag">?&gt;</span>
+<span class="tag">&lt;menu</span> <span class="attr">xmlns:android</span>=<span class="val">"http://schemas.android.com/apk/res/android"</span><span class="tag">&gt;</span>
+
+    <span class="tag">&lt;item</span> <span class="attr">android:id</span>=<span class="val">"@+id/menu_save"</span>
+          <span class="attr">android:icon</span>=<span class="val">"@drawable/ic_menu_save"</span>
+          <span class="attr">android:title</span>=<span class="val">"@string/menu_save"</span>
+          <span class="attr">android:showAsAction</span>=<span class="val">"ifRoom|withText"</span> <span class="tag">/&gt;</span>
+
+    <span class="tag">&lt;item</span> <span class="attr">android:id</span>=<span class="val">"@+id/menu_delete"</span>
+          <span class="attr">android:icon</span>=<span class="val">"@drawable/ic_menu_delete"</span>
+          <span class="attr">android:title</span>=<span class="val">"@string/menu_delete"</span>
+          <span class="attr">android:showAsAction</span>=<span class="val">"ifRoom|withText"</span> <span class="tag">/&gt;</span>
+
+    <span class="tag">&lt;item</span> <span class="attr">android:id</span>=<span class="val">"@+id/menu_options"</span>
+          <span class="attr">android:title</span>=<span class="val">"@string/menu_options"</span>
+          <span class="attr">android:showAsAction</span>=<span class="val">"never"</span> <span class="tag">/&gt;</span>
+
+<span class="tag">&lt;/menu&gt;</span></pre>
+    <p><span class="inline-code">android:showAsAction</span> atributining qiymatlari:</p>
+      <ul class="info-list">
+        <li><strong>"ifRoom|withText"</strong> — panelda joy bo'lsa, belgi ham, matn ham ko'rsatiladi</li>
+        <li><strong>"always"</strong> — element har doim harakatlar panelida ko'rsatiladi</li>
+        <li><strong>"never"</strong> — element faqat "Menu" tugmasini bosganda paydo bo'ladi</li>
+      </ul>
+
+      <p>Yuqoridagi tavsifni dastur kodiga yuklash — <span class="inline-code">onCreateOptionsMenu()</span> usulini qayta aniqlash:</p>
+      <pre class="java"><span class="code-label java">Java</span><span class="at">@Override</span>
+<span class="k">public boolean</span> <span class="f">onCreateOptionsMenu</span>(<span class="t">Menu</span> menu) {
+    <span class="t">MenuInflater</span> inflater = <span class="f">getMenuInflater</span>();
+    inflater.<span class="f">inflate</span>(<span class="t">R</span>.menu.main, menu);
+    <span class="k">return true</span>;
+}</pre>
+
+      <div class="callout">
+        <div class="callout-title">ℹ️ MenuInflater</div>
+        <span class="inline-code">MenuInflater</span> klassi XML tavsif fayllaridan menyularni yuklash imkoniyatiga ega. <span class="inline-code">inflate()</span> usuliga resurs identifikatori va shakllantiriladigan menyu ob'yekti uzatiladi.
+      </div>
+    </div>
+
+    <!-- 5.6 -->
+    <div class="section" id="s56">
+      <div class="section-header">
+        <span class="section-num red">5.6</span>
+        <h2>Menyu va Vazifalar Panelidagi Amallarni Boshqarish</h2>
+      </div>
+      <p>
+        Menyu va harakatlar panelidagi amallarni bajarish uchun faollik sinfining <span class="inline-code">onOptionsItemSelected()</span> usulini qayta aniqlash kerak. Ushbu usul dispetcherdir — tanlangan harakatni aniqlab, uni qayta ishlaydi:
+      </p>
+
+      <pre class="java"><span class="code-label java">Java</span><span class="at">@Override</span>
+<span class="k">public boolean</span> <span class="f">onOptionsItemSelected</span>(<span class="t">MenuItem</span> item) {
+    <span class="k">switch</span> (item.<span class="f">getItemId</span>()) {
+        <span class="k">case</span> <span class="t">R</span>.id.menu_save:
+            <span class="c">// "Saqlash" amalini bajarish</span>
+            <span class="k">break</span>;
+        <span class="k">case</span> <span class="t">R</span>.id.menu_delete:
+            <span class="c">// "O'chirish" amalini bajarish</span>
+            <span class="k">break</span>;
+        <span class="c">// ...</span>
+    }
+    <span class="k">return true</span>;
+}</pre>
+
+      <div class="callout warn">
+        <div class="callout-title">⚠️ Farq</div>
+        Android 3 dan oldingi versiyalarda menyu "Menu" apparat tugmachasini bosish orqali chaqirilgan. Android 3 dan boshlab menyu bandlari harakatlar panelida joylashadi. Amalga oshirish printsipi ikkala mexanizm uchun ham bir xil.
+      </div>
+    </div>
+
+    <!-- 5.7 -->
+    <div class="section" id="s57">
+      <div class="section-header">
+        <span class="section-num">5.7</span>
+        <h2>O'z-o'zini Tekshirish uchun Savollar va Mashqlar</h2>
+      </div>
+      <div class="questions">
+        <div class="q-header">
+          <div class="q-icon">❓</div>
+          <div class="q-title">Nazorat savollari</div>
+        </div>
+        <ol class="q-list">
+          <li>Resurslar nima? Ushbu mexanizm Androidda qanday vazifalar uchun ishlab chiqilgan? Resurs mexanizmidan foydalangan holda ishlab chiquvchi uchun qanday imtiyozlar bor?</li>
+          <li>Resurslarning qanday turlari mavjud? Resurs fayllari loyihada qanday joylashgan?</li>
+          <li>Ilovada resurslaridan bevosita dastur kodidan kirganda, shuningdek, boshqa resurslardan kirganda qanday foydalanish mumkin?</li>
+          <li>Konfiguratsiyaga bog'liq resurslar nima? Ushbu mexanizm nima uchun ishlab chiqilgan va undan qanday foydalanish mumkin?</li>
+    <li>Resurs mexanizmidan foydalanib, Android ilovasining asosiy menyusi yoki harakatlar paneli qanday yaratiladi?</li>
+          <li>Android platformasining dastlabki va keyingi versiyalari uchun menyuni amalga oshirishda qanday farqlar bor?</li>
+          <li>Asosiy menyu yoki harakatlar panelidan amallarni tanlash qanday amalga oshiriladi?</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- 5.8 -->
+    <div class="section" id="s58">
+      <div class="section-header">
+        <span class="section-num green">5.8</span>
+        <h2>Mustaqil Ta'lim uchun Mavzular</h2>
+      </div>
+      <div class="topics-grid">
+        <div class="topic-card">
+          <span class="topic-icon">📦</span>
+          <span>Resurslar va ularning turlari</span>
+        </div>
+        <div class="topic-card">
+          <span class="topic-icon">⚙️</span>
+          <span>Konfiguratsiyaga bog'liq resurslar</span>
+        </div>
+        <div class="topic-card">
+          <span class="topic-icon">📋</span>
+          <span>Menyular va action bar</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5.9 -->
+    <div class="section" id="s59">
+      <div class="section-header">
+        <span class="section-num blue">5.9</span>
+        <h2>Testlar</h2>
+      </div>
+
+      <div class="test-block">
+        <div class="test-q">
+          <span class="test-qnum">T–1</span>
+          Qaysi sinf foydalanuvchi interfeysi (UI) komponentlari uchun asosiy qurilish bloki bo'lib, ekranning to'rtburchaklar maydonini belgilaydi va rasm chizish va hodisalarni boshqarish uchun javobgardir?
+        </div>
+        <ul class="test-options" onclick="handleTest(event, 'a')">
+          <li data-val="a"><span class="opt-letter">a</span> View</li>
+          <li data-val="b"><span class="opt-letter">b</span> GUI</li>
+          <li data-val="c"><span class="opt-letter">c</span> Widget</li>
+        </ul>
+      </div>
+
+      <div class="test-block">
+        <div class="test-q">
+          <span class="test-qnum">T–2</span>
+          Qaysi tinglovchi (Listener) qurilma ekranidagi sensorli hodisani kuzatish uchun ishlatiladi?
+        </div>
+        <ul class="test-options" onclick="handleTest(event, 'a')">
+          <li data-val="a"><span class="opt-letter">a</span> OnTouchListener</li>
+          <li data-val="b"><span class="opt-letter">b</span> OnClickListener</li>
+          <li data-val="c"><span class="opt-letter">c</span> OnInputListener</li>
+        </ul>
+      </div>
+
+      <div class="test-block">
+        <div class="test-q">
+          <span class="test-qnum">T–3</span>
+          Barcha dastur menyularini belgilaydigan XML fayllarni qaysi papkaga joylashtirish kerak?
+        </div>
+        <ul class="test-options" onclick="handleTest(event, 'a')">
+          <li data-val="a"><span class="opt-letter">a</span> res/menu</li>
+          <li data-val="b"><span class="opt-letter">b</span> res/value</li>
+          <li data-val="c"><span class="opt-letter">c</span> res/items</li>
+        </ul>
+      </div>
+
+      <div class="test-block">
+        <div class="test-q">
+          <span class="test-qnum">T–4</span>
+          Fon ilovalari …
+        </div>
+        <ul class="test-options" onclick="handleTest(event, 'a')">
+          <li data-val="a"><span class="opt-letter">a</span> Sozlanganidan so'ng foydalanuvchi bilan o'zaro aloqani o'z ichiga olmaydi, ko'pincha uzoq vaqt davomida yashirin holatda ishlaydi</li>
+          <li data-val="b"><span class="opt-letter">b</span> Ekranda ko'ringanda ham, boshqa ilovalar tomonidan yashirilganda ham o'z funksiyalarini bajaradi</li>
+          <li data-val="c"><span class="opt-letter">c</span> Ko'pincha fon rejimida ishlaydi, lekin sozlanganidan so'ng foydalanuvchi bilan o'zaro ishlashga imkon beradi</li>
+        </ul>
+      </div>
+
+      <div class="test-block">
+            <div class="test-q">
+          <span class="test-qnum">T–5</span>
+          Ilovaning taqsimlangan ma'lumotlar to'plamini qaysi komponent boshqaradi?
+        </div>
+        <ul class="test-options" onclick="handleTest(event, 'a')">
+          <li data-val="a"><span class="opt-letter">a</span> Content Provider</li>
+          <li data-val="b"><span class="opt-letter">b</span> Service</li>
+          <li data-val="c"><span class="opt-letter">c</span> Activity</li>
+        </ul>
+      </div>
+
+    </div><!-- /section 5.9 -->
+
+    <!-- FOOTER -->
+    <div class="content-footer">
+      <div class="footer-nav">
+        <a href="#">← 4-Mavzu: View sinfi</a>
+      </div>
+      <div class="footer-nav">
+        <a href="#" class="next">6-Mavzu: Ma'lumotlarni saqlash →</a>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</main>
+
+<script>
+function handleTest(e, correctVal) {
+  const li = e.target.closest('li');
+  if (!li) return;
+  const ul = li.closest('ul');
+  if (ul.dataset.answered) return;
+  ul.dataset.answered = '1';
+  const chosen = li.dataset.val;
+  ul.querySelectorAll('li').forEach(item => {
+    if (item.dataset.val === correctVal) item.classList.add('correct');
+    else if (item.dataset.val === chosen && chosen !== correctVal) item.classList.add('wrong');
+  });
+}
+
+// Active nav on scroll
+const sections = document.querySelectorAll('.section');
+const navLinks = document.querySelectorAll('.nav-list a');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(link => link.classList.remove('active'));
+      const id = entry.target.id;
+      const active = document.querySelector(.nav-list a[href="#${id}"]);
+      if (active) active.classList.add('active');
+    }
+  });
+}, { threshold: 0.4 });
+
+sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>

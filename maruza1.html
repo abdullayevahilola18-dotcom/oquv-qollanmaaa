@@ -1,0 +1,604 @@
+<body>
+    <a href="body.html" class="back-btn">⬅️ Orqaga</a>
+    <!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mobil Ilovalar Kursi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0f;
+      --card-bg: #13131a;
+      --accent: #00d4ff;
+      --accent2: #7b61ff;
+      --right-bg: #dff4ff;
+      --right-mid: #b8e8ff;
+      --text-dark: #1a2a3a;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Nunito', sans-serif;
+      overflow: hidden;
+    }
+
+    .layout {
+      display: flex;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    /* ── LEFT PANEL ─────────────────────────────── */
+    .left {
+      width: 45%;
+      background: var(--black);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      overflow: hidden;
+      padding: 40px 32px;
+    }
+
+    /* decorative blobs */
+    .left::before {
+      content: '';
+      position: absolute;
+      width: 340px; height: 340px;
+      background: radial-gradient(circle, rgba(0,212,255,0.15) 0%, transparent 70%);
+      top: -60px; left: -80px;
+      border-radius: 50%;
+    }
+    .left::after {
+      content: '';
+      position: absolute;
+      width: 280px; height: 280px;
+      background: radial-gradient(circle, rgba(123,97,255,0.18) 0%, transparent 70%);
+      bottom: -50px; right: -60px;
+      border-radius: 50%;
+    }
+
+    .left-logo {
+      position: absolute;
+      top: 28px; left: 32px;
+      font-family: 'Playfair Display', serif;
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+    }
+
+    .left-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 900;
+      color: #fff;
+      text-align: center;
+      line-height: 1.25;
+      position: relative;
+      z-index: 1;
+    }
+
+    .left-title span {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .left-divider {
+      width: 60px; height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 10px;
+      position: relative; z-index: 1;
+    }
+
+    /* NAV BUTTONS */
+    .nav-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      width: 100%;
+      max-width: 320px;
+      position: relative; z-index: 1;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 28px;
+      border: none;
+      border-radius: 18px;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #fff;
+      background: var(--card-bg);
+      border: 1.5px solid rgba(255,255,255,0.07);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.22s cubic-bezier(.34,1.56,.64,1),
+                  box-shadow 0.22s ease,
+                  border-color 0.22s ease;
+    }
+
+    .nav-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+      border-radius: 18px;
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-4px) scale(1.03);
+      border-color: rgba(255,255,255,0.2);
+    }
+
+    .nav-btn:hover::before { opacity: 1; }
+
+    .nav-btn.active {
+      transform: translateY(-4px) scale(1.03);
+      border-color: transparent;
+    }
+    /* individual colors */
+    .btn-maruza::before { background: linear-gradient(135deg, rgba(0,212,255,0.18), rgba(0,212,255,0.05)); }
+    .btn-maruza .btn-icon { background: linear-gradient(135deg, #00d4ff, #0099cc); }
+    .btn-maruza:hover { box-shadow: 0 10px 40px rgba(0,212,255,0.25); }
+    .btn-maruza.active { background: linear-gradient(135deg, rgba(0,212,255,0.2), rgba(0,212,255,0.08)); box-shadow: 0 10px 40px rgba(0,212,255,0.3); }
+
+    .btn-amaliyot::before { background: linear-gradient(135deg, rgba(123,97,255,0.18), rgba(123,97,255,0.05)); }
+    .btn-amaliyot .btn-icon { background: linear-gradient(135deg, #7b61ff, #4a3acc); }
+    .btn-amaliyot:hover { box-shadow: 0 10px 40px rgba(123,97,255,0.25); }
+    .btn-amaliyot.active { background: linear-gradient(135deg, rgba(123,97,255,0.2), rgba(123,97,255,0.08)); box-shadow: 0 10px 40px rgba(123,97,255,0.3); }
+
+    .btn-test::before { background: linear-gradient(135deg, rgba(255,100,150,0.18), rgba(255,100,150,0.05)); }
+    .btn-test .btn-icon { background: linear-gradient(135deg, #ff6496, #cc3366); }
+    .btn-test:hover { box-shadow: 0 10px 40px rgba(255,100,150,0.25); }
+    .btn-test.active { background: linear-gradient(135deg, rgba(255,100,150,0.2), rgba(255,100,150,0.08)); box-shadow: 0 10px 40px rgba(255,100,150,0.3); }
+
+    .btn-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .btn-label { flex: 1; text-align: left; }
+
+    .btn-arrow {
+      font-size: 18px;
+      opacity: 0.4;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .nav-btn:hover .btn-arrow, .nav-btn.active .btn-arrow {
+      opacity: 1;
+      transform: translateX(4px);
+    }
+
+    /* ── RIGHT PANEL ────────────────────────────── */
+    .right {
+      width: 55%;
+      background: linear-gradient(145deg, #e8f7ff 0%, #d0eeff 40%, #c5e8ff 100%);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 40px 44px;
+      overflow: hidden;
+    }
+
+    /* decorative circles */
+    .right::before {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(0,160,220,0.12) 0%, transparent 70%);
+      top: -100px; right: -80px;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .right::after {
+      content: '';
+      position: absolute;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(100,180,255,0.15) 0%, transparent 70%);
+      bottom: -60px; left: -40px;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .right-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 32px;
+      position: relative; z-index: 1;
+    }
+
+    .right-header-icon {
+      width: 52px; height: 52px;
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+      transition: background 0.4s ease;
+    }
+
+    .right-header-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--text-dark);
+      transition: color 0.3s;
+    }
+
+    .right-header-text p {
+      font-size: 13px;
+      color: #5a7a9a;
+      margin-top: 2px;
+    }
+
+    /* CONTENT AREA */
+    .content-area {
+      flex: 1;
+      position: relative; z-index: 1;
+      overflow-y: auto;
+    }
+
+    .content-card {
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 28px 32px;
+      border: 1px solid rgba(255,255,255,0.9);
+      box-shadow: 0 8px 32px rgba(0,100,180,0.1);
+      margin-bottom: 16px;
+      animation: fadeUp 0.4s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .content-card h3 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    .content-card p, .content-card li {
+      font-size: 14.5px;
+      color: #3a5a7a;
+      line-height: 1.65;
+    }
+
+    .content-card ul { padding-left: 18px; }
+    .content-card ul li { margin-bottom: 6px; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    /* topic badge colors */
+    .badge-blue  { background: rgba(0,180,255,0.15); color: #006699; }
+    .badge-purple{ background: rgba(123,97,255,0.15); color: #5533cc; }
+    .badge-pink  { background: rgba(255,80,130,0.15); color: #cc2255; }
+
+    /* test specific */
+    .test-option {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.6);
+      border: 1.5px solid rgba(200,230,255,0.8);
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-size: 14px; color: #2a4a6a; font-weight: 600;
+    }
+    .test-option:hover { background: rgba(0,180,255,0.1); border-color: rgba(0,180,255,0.4); }
+    .test-option.correct { background: rgba(0,200,120,0.15); border-color: rgba(0,200,120,0.5); color: #006633; }
+    .test-option.wrong   { background: rgba(255,80,80,0.12); border-color: rgba(255,80,80,0.4);  color: #993322; }
+
+    .option-circle {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: rgba(0,140,200,0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 800; color: #0077aa;
+      flex-shrink: 0;
+    }
+
+    .score-bar-wrap { margin-top: 14px; }
+    .score-label { font-size: 13px; color: #5a7a9a; margin-bottom: 6px; display: flex; justify-content: space-between; }
+    .score-bar { height: 8px; background: rgba(0,0,0,0.08); border-radius: 10px; overflow: hidden; }
+    .score-fill { height: 100%; border-radius: 10px; background: linear-gradient(90deg,#00d4ff,#7b61ff); transition: width 0.8s cubic-bezier(.4,0,.2,1); }
+
+    .hidden { display: none; }
+
+    /* scrollbar */
+    .content-area::-webkit-scrollbar { width: 5px; }
+    .content-area::-webkit-scrollbar-track { background: transparent; }
+    .content-area::-webkit-scrollbar-thumb { background: rgba(0,140,200,0.25); border-radius: 10px; }
+
+    /* welcome state */
+    .welcome {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      height: 100%; gap: 16px; text-align: center;
+    }
+    .welcome-icon { font-size: 64px; line-height: 1; }
+    .welcome h3 { font-family:'Playfair Display',serif; font-size:22px; font-weight:900; color: var(--text-dark); }
+    .welcome p  { font-size:14px; color:#5a7a9a; max-width:280px; line-height:1.6; }
+  </style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- ═══ LEFT PANEL ═══ -->
+  <div class="left">
+    <div class="left-logo">Mobil Ilovalar</div>
+
+    <div class="left-title">
+      Mavzu<br/><span>Android ilovalarini ishlab chiqish asoslari</span>
+    </div>
+
+    <div class="left-divider"></div>
+
+    <div class="nav-buttons">
+      <button class="nav-btn btn-maruza" onclick="showSection('maruza', this)">
+        <div class="btn-icon">📖</div>
+        <span class="btn-label">Maruza</span>
+        <span class="btn-arrow">→</span>
+      </button>
+
+      <button class="nav-btn btn-amaliyot" onclick="showSection('amaliyot', this)">
+        <div class="btn-icon">💻</div>
+        <span class="btn-label">Amaliyot mashqlar</span>
+        <span class="btn-arrow">→</span>
+      </button>
+
+      <button class="nav-btn btn-test" onclick="showSection('test', this)">
+        <div class="btn-icon">✅</div>
+        <span class="btn-label">Test</span>
+        <span class="btn-arrow">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══ RIGHT PANEL ═══ -->
+  <div class="right">
+    <!-- Header -->
+    <div class="right-header">
+      <div class="right-header-icon" id="headerIcon" style="background:linear-gradient(135deg,#b8e0ff,#80c8f8)">🎓</div>
+      <div class="right-header-text">
+        <h2 id="headerTitle">Kursga Xush Kelibsiz</h2>
+        <p id="headerSub">Chap paneldan bo'lim tanlang</p>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="content-area">
+
+      <!-- WELCOME -->
+      <div id="section-welcome">
+        <div class="welcome">
+          <div class="welcome-icon">📱</div>
+          <h3>Mobil Ilovalar Kursi</h3>
+          <p>Maruza, amaliyot yoki test bo'limlaridan birini tanlang va o'rganishni boshlang!</p>
+        </div>
+      </div>
+
+      <!-- MARUZA -->
+      <div id="section-maruza" class="hidden">
+        <div class="content-card">
+          <h3>📖 1-Mavzu: Android ilovalarini ishlab chiqish asoslari <span class="badge badge-blue">kirish</span></h3>
+          <p>Hozirgi vaqtda Android operatsion tizimi mobil qurilmalar uchun eng mashhur platforma boʻlib hisoblanadi.
+Ushbu platforma ostida ishlaydigan turli ishlab chiqaruvchilarning smartfon va planshetlarining xilma-xilligi hamda keng tarqalishi mobil ilovalar bozorining oʻsishini ragʻbatlantiradi, bu esa Android uchun ishlab chiqiladigan dasturlarni dunyoda yuqori talab darajasiga aylantiradi.
+Ushbu qoʻllanmaning maqsadi sizni Android operatsion tizimi uchun mobil ilovalarni ishlab chiqish bilan tanishtirishdir. Shu bilan birga, materialni taqdim etish uslubi ushbu platformaning API tomonidan taqdim etilgan uskunalar va vositalarni yoritishga emas, balki asosiy tamoyillarni tushuntirishga va amalda oʻziga xos xususiyatlarni namoyish etishga qaratilgan.
+Birinchi bob platformaga kirishdan iborat. U ishlab chiqish vositalarini, asosiy komponentlarini, loyihani qanday yaratish, kompilyatsiya qilish va joylashtirishni tavsiflaydi. Ikkinchi bob faollik(activity)ga bagʻishlangan – u foydalanuvchi bilan oʻzaro ta’siri uchun javob beradigan Android ilovalarining asosiy qurilish bloklari boʻlib hisoblanadi. Uchinchi bob butunlay MVC arxitektura shabloniga asoslangan dastur yaratishga bagʻishlangan. Ushbu bob qoʻllanmaning dastlabki ikki bobidagi ma’lumotlarni amalda koʻrsatish orqali kirish blokini yakunlaydi.
+Keyingi uchta bob mos ravishda komponentlarga - platforma vidjetlari, resurslar bilan ishlashga va ma’lumotlarni saqlash usullariga bagʻishlangan. Ushbu mavzular har qanday Android ilovasini ishlab chiquvchisi uchun zarur boʻlgan minimal materiallarni ifodalaydi. Ettinchi bob, xuddi uchinchisi singari, oldingi barcha boblarning materiallarini bir butunga bogʻlaydigan juda kengaytirilgan misolni oʻz ichiga oladi.
+Oxirgi ikki bobda Android uchun yanada murakkabroq dasturlar ishlab chiqish, ya’ni asinxron ijro va kontent provayderlari masalalari koʻrib chiqiladi.
+Oʻquv qoʻllanma ilovasida Android studio va JDK-ni kompuyterga toʻgʻri oʻrnatish boʻyicha yoʻriqnoma keltirilgan.</p>
+        </div>
+        <div class="content-card" style="animation-delay:.08s">
+          <h3>Android ilovalarini ishlab chiqish asoslari</h3>
+          <ul>
+            <li><strong>Android SDK</strong> — bu Android platformasi uchun ilovalarni ishlab chiqish imkonini beruvchi vositalar toʻplami. U dasturchiga Android platformasi APIlari, ilovalar yaratish va yigʻish utilitalari, virtual qurilma obrazlarini boshqarish va boshqa amallarni bajarish uchun yordamchi dasturlarni taqdim etadigan kutubxonalarni oʻz ichiga oladi. Android SDK barcha asosiy platformalar uchun tekin va uni Google saytidan quyidagi manzil yordamida yuklab olish mumkin:
+http://developer.android.com/sdk/index.html</li>
+            <li><strong>Android SDK-</strong> —da Java tili kompilyatori mavjud emas, shuning uchun Android ilovalarini kompilyatsiya qilish uchun Java Development Kit (JDK) ham talab qilinadi. Oracle JDK ning soʻnggi versiyasini Oracle veb-saytining quyidagi manzilidan 
+http://www.oracle.com/technetwork/java/javase/downloads/index.html 
+yuklab olish mumkin. </li>
+            <li><strong></strong>Dastur ishlab chiqishni soddalashtirish uchun moslashtirilgan (integratsiyalashgan) muhitlardan biri (Integrated Development Environment, IDE) ishlatilishi mumkin. Android ostida dastur ishlab chiqish hozirda IntelliJ IDEA, NetBeans va Eclipse kabi barcha asosiy Java dasturlash muhitlarida qoʻllab-quvvatlanadi. Shuni ta’kidlash kerakki, IDE mavjudligi dastur ishlab chiqish uchun majburiy emas, chunki dasturni yaratish va joylashtirish uchun zarur boʻlgan barcha operatsiyalar buyruq qatori vositalari yordamida amalga oshirilishi mumkin. Ushbu qoʻllanma biron bir IDE-dan foydalanishni oʻrgatish uchun moʻjallangan emas. </li>
+          </ul>
+        </div>
+        <div class="content-card" style="animation-delay:.16s">
+          <h3>Android SDK paketlari menejeri. </h3>
+          <ul>
+            <li>Android SDK turli xil kutubxonalar, jumladan, koʻplab uchinchi tomon kutubxonalari yordamida Android platformasining barcha rasmiy versiyalari uchun dasturlar ishlab chiqishni qoʻllab-quvvatlaydi. Ushbu kutubxonalar yordamida dastur ishlab chiqishni ta’minlaydigan paketlarni boshqarish uchun android utilitasidam foydalaniladi. Uni SDK katalogi ichidagi tools katalogida topish mumkin.</li>
+            <li>Android utilita dasturi, ham buyruq qatori interfeysini, ham foydalanuvchi grafik interfeysini qoʻllab-quvvatlaydi. Kutubxonalarni boshqarish uchun android utilita dasturini parametrlarsiz ishga tushirish orqali kirish mumkin boʻlgan grafik interfeysdan foydalanish tavsiya etiladi. Ishga tushgandan soʻng, ekranda tizimda oʻrnatilgan paketlar va oʻrnatish uchun mavjud paketlarni oʻz ichiga olgan paketlar roʻyxati koʻrsatiladi. Kerakli paketlarni oʻrnatish uchun ularni umumiy roʻyxatda tanlash va “Install . . . packages” tugmasini bosish kerak. Litsenziyani qabul qilgandan soʻng, tanlangan paketlar Internetdan yuklab olinadi va oʻrnatiladi.</li>
+            <li>Roʻyxatdagi paketlar Android platformasi versiyalari boʻyicha guruhlangan. Platformaning har bir versiyasida ikki xil raqamlash mavjud: “tijoriy” va “ichki”: masalan, Android 4.0.3 API 15 bilan mos keladi. Birinchi turdagi raqamlash bozordagi qurilmalar tomonidan platforma imkoniyatlarini qoʻllab-quvvatlashni koʻrsatish uchun ishlatiladi, ikkinchi turdagi raqamlash odatda ilovalarni ishlab chiqish jarayonida qoʻllaniladi.
+Roʻyxatdagi guruhlarning har biri quyidagi elementlarni oʻz ichiga oladi: ushbu platforma uchun ilovalarni ishlab chiqish uchun asosiy API toʻplami (SDK Platform), ilovalar namunalari (Samples for SDK), API hujjatlari (Documentation for Android SDK), platforma kutubxonalari uchun manba matnlari (Sources for Android SDK), turli arxitekturalar uchun virtual qurilma obrazlari (ARM EABI v7a System Image, Intel x86 Atom System Image va boshqalar). Bundan tashqari, roʻyxatda uchinchi tomon ishlab chiquvchilari kutubxonalari, shu jumladan ma’lum bir qurilmalar sinfi uchun moʻljallangan (masalan, Google TV Addon) boʻlishi mumkin.</li>
+            <li>Ilova yaratishni boshlash uchun siz ma’lum bir platforma uchun kutubxonalarning asosiy toʻplamini (SDK Platfor), virtual qurilma obrazlarini (System Images), shuningdek API versiyasiga (Android SDK Tools, Android SDK Platform-tools Tools guruhida) bogʻlanmagan umumiy vositalar toʻplamini oʻrnatishingiz kerak. Qolgan paketlar ixtiyoriy.</li>
+          </ul>
+        </div>
+        <div class="content-card" style="animation-delay:.24s">
+          <h3>🎯  Loyihani yaratish <span class="badge badge-purple">Reja</span></h3>
+          <ul>
+            <li> Oldingi boʻlimda aytib oʻtilgan android utilita dasturidan foydalanib, yangi loyiha uchun shablon yaratish mumkin. Buning uchun buyruq qatori interfeysidan foydalaniladi, masalan:
+  android create project --target android-15 --name HelloWorld \
+  --path HelloWorld --activity MainActivity \
+  --package ru.ac.uniyar.helloworld
+Keltirilgan buyruq kalitlarining mazmuni:</li>
+            <li>• --target — loyiha yaratilayotgan platformaning identifikatori (barcha mavjud platformalar roʻyxati oʻrnatilgan Android SDK paketlari toʻplami bilan belgilanadi va uni android list target buyrugʻi yordamida olish mumkin);</li>
+            <li>• --name — yaratilgan ilovaning nomi;</li>
+            <li>• --path — yaratilayotgan loyiha katalogiga yoʻl;</li>
+            <li>• --activity — yaratilayotgan loyihaning asosiy faolligining nomi (ilovaning asosiy ekraniga toʻgʻri keladi; faolliklar 2-bobda batafsil koʻrib chiqiladi);</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- AMALIYOT -->
+      <div id="section-amaliyot" class="hidden">
+        <div class="content-card">
+          <h3>💻 1-Topshiriq: "Hello World" Ilovasi <span class="badge badge-purple">Oson</span></h3>
+          <ul>
+            <li>Android Studio'ni o'rnatish</li>
+            <li>Yangi loyiha yaratish (Empty Activity)</li>
+            <li>Emulator yoki real qurilmada ishga tushirish</li>
+            <li>MainActivity.kt faylini o'rganish</li>
+          </ul>
+        </div>
+        <div class="content-card" style="animation-delay:.08s">
+          <h3>🔢 2-Topshiriq: MVC (Model-View-Controller) modeli. <span class="badge badge-blue">O'rta</span></h3>
+          <ul>
+            <li>XML layout — tugmalar va matn maydonlari</li>
+            <li>OnClickListener bilan tugmalarga amal bog'lash</li>
+            <li>4 asos amal: +, −, ×, ÷</li>
+            <li>Natijani TextView'da ko'rsatish</li>
+          </ul>
+        </div>
+        <div class="content-card" style="animation-delay:.16s">
+          <h3>📋 3-Topshiriq: Vazifalar Ro'yxati <span class="badge badge-pink">Murakkab</span></h3>
+          <ul>
+            <li>RecyclerView bilan dinamik ro'yxat</li>
+            <li>Room Database — mahalliy saqlash</li>
+            <li>CRUD amallar (qo'shish, o'chirish, tahrirlash)</li>
+            <li>ViewModel + LiveData arxitekturasi</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- TEST -->
+      <div id="section-test" class="hidden">
+        <div class="content-card">
+            <h3>🧠 Savol 1 / 3</h3>
+          <p style="margin-bottom:14px; font-weight:600; color:#1a3a5a;">Android ilovalarini yozishda qaysi til <em>asosiy</em> hisoblanadi?</p>
+          <div class="test-option" onclick="checkAnswer(this, false)"><div class="option-circle">A</div> Python</div>
+          <div class="test-option" onclick="checkAnswer(this, true)"><div class="option-circle">B</div> Kotlin</div>
+          <div class="test-option" onclick="checkAnswer(this, false)"><div class="option-circle">C</div> JavaScript</div>
+          <div class="test-option" onclick="checkAnswer(this, false)"><div class="option-circle">D</div> C++</div>
+        </div>
+        <div class="content-card" style="animation-delay:.08s">
+          <h3>🧠 Savol 2 / 3</h3>
+          <p style="margin-bottom:14px; font-weight:600; color:#1a3a5a;">iOS ilovalar qaysi muhitda ishlab chiqiladi?</p>
+          <div class="test-option" onclick="checkAnswer(this, false)"><div class="option-circle">A</div> Android Studio</div>
+          <div class="test-option" onclick="checkAnswer(this, false)"><div class="option-circle">B</div> VS Code</div>
+          <div class="test-option" onclick="checkAnswer(this, true)"><div class="option-circle">C</div> Xcode</div>
+          <div class="test-option" onclick="checkAnswer(this, false)"><div class="option-circle">D</div> IntelliJ IDEA</div>
+        </div>
+        <div class="content-card" style="animation-delay:.16s">
+          <h3>🧠 Savol 3 / 3</h3>
+          <p style="margin-bottom:14px; font-weight:600; color:#1a3a5a;">Flutter qaysi tilda yozilgan cross-platform framework?</p>
+          <div class="test-option" onclick="checkAnswer(this, false)"><div class="option-circle">A</div> Java</div>
+          <div class="test-option" onclick="checkAnswer(this, false)"><div class="option-circle">B</div> Swift</div>
+          <div class="test-option" onclick="checkAnswer(this, false)"><div class="option-circle">C</div> Kotlin</div>
+          <div class="test-option" onclick="checkAnswer(this, true)"><div class="option-circle">D</div> Dart</div>
+        </div>
+        <div class="content-card" style="animation-delay:.24s">
+          <h3>📊 Natija</h3>
+          <div class="score-bar-wrap">
+            <div class="score-label">
+              <span>To'g'ri javoblar</span>
+              <span id="scoreText">0 / 3</span>
+            </div>
+            <div class="score-bar"><div class="score-fill" id="scoreFill" style="width:0%"></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+  let correct = 0, answered = 0;
+
+  const configs = {
+    maruza: {
+      icon: '📖',
+      iconBg: 'linear-gradient(135deg,#00d4ff,#0099cc)',
+      title: 'Maruza',
+      sub: 'Nazariy bilimlar va tushunchalar'
+    },
+    amaliyot: {
+      icon: '💻',
+      iconBg: 'linear-gradient(135deg,#7b61ff,#4a3acc)',
+      title: 'Amaliyot',
+      sub: 'Amaliy topshiriqlar va loyihalar'
+    },
+    test: {
+      icon: '✅',
+      iconBg: 'linear-gradient(135deg,#ff6496,#cc3366)',
+      title: 'Test',
+      sub: 'Bilimlaringizni sinab ko\'ring'
+    }
+  };
+
+  function showSection(name, btn) {
+    // hide all
+    document.querySelectorAll('[id^="section-"]').forEach(s => s.classList.add('hidden'));
+    document.getElementById('section-' + name).classList.remove('hidden');
+
+    // active button
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    // update header
+    const c = configs[name];
+    document.getElementById('headerIcon').textContent = c.icon;
+    document.getElementById('headerIcon').style.background = c.iconBg;
+    document.getElementById('headerTitle').textContent = c.title;
+    document.getElementById('headerSub').textContent = c.sub;
+
+    // reset test
+    if (name === 'test') { correct = 0; answered = 0; updateScore(); }
+  }
+
+  function checkAnswer(el, isCorrect) {
+    // already answered this group?
+    const card = el.closest('.content-card');
+    if (card.dataset.done) return;
+    card.dataset.done = '1';
+    answered++;
+   el.classList.add(isCorrect ? 'correct' : 'wrong');
+    if (isCorrect) {
+      correct++;
+    } else {
+      // show correct
+      card.querySelectorAll('.test-option').forEach(opt => {
+        if (opt !== el) opt.style.opacity = '0.5';
+      });
+    }
+    updateScore();
+  }
+
+  function updateScore() {
+    const pct = answered ? Math.round((correct / 3) * 100) : 0;
+    document.getElementById('scoreText').textContent = correct + ' / 3';
+    document.getElementById('scoreFill').style.width = pct + '%';
+  }
+</script>
+</body>
+</html> 
